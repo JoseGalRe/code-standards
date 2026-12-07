@@ -1,0 +1,48 @@
+# @josegalre/code-standards-eslint
+
+## 0.1.5
+
+### Patch Changes
+
+- Added automated GitHub Release publishing from package `CHANGELOG.md` in `.github/workflows/publish.yml` via `scripts/release-notes.ts`.
+- Added `.gitattributes` to enforce LF line endings and updated VS Code file nesting patterns.
+
+## 0.1.4
+
+### Patch Changes
+
+- Updated workspace and ESLint plugin dependencies (`eslint` 10.16.0, `vite-plus` 1.9.0, `@typescript-eslint/*` 8.74.0, `@eslint-react/eslint-plugin` 5.30.8, `eslint-plugin-jsdoc` 65.7.3, `eslint-plugin-n` 18.6.0, `eslint-plugin-react-you-might-not-need-an-effect` 1.4.0, `eslint-plugin-sonarjs` 4.2.3, `eslint-plugin-testing-library` 7.16.3, `eslint-plugin-yml` 3.10.1, `eslint-plugin-zod` 5.4.0, `globals` 17.15.0, `@vitest/coverage-v8` 5.1.2).
+- Regenerated ESLint rule type definitions (`src/rules.ts`).
+
+## 0.1.3
+
+### Minor Changes
+
+- Added rule groups utility and types (`src/utils/rule-groups`) to support optional rule groups in ESLint configs.
+- Enhanced React and Sonar ESLint configurations with detailed optional rule groups and improved handling for library-specific and backend rules.
+
+### Patch Changes
+
+- Updated devDependencies and workspace catalog (`eslint`, `vite-plus`, `@stylistic/eslint-plugin`, `@typescript-eslint/*`, `eslint-plugin-unicorn`, and others) and regenerated ESLint rule types.
+- Disabled type alias checks in the Unicorn ESLint configuration for style consistency.
+- Removed the `allowModules` option from `n/no-missing-import` in the Node.js ESLint config.
+- Fixed test assertions for `json-schema-to-type` reference errors.
+
+## 0.1.2
+
+### Patch Changes
+
+- Removed the publish wait timeout from the npm publish workflow step.
+
+## 0.1.1
+
+### Patch Changes
+
+- Added explicit return type annotation to `eslintConfig`.
+- Added initial `README.md` with project overview and setup instructions.
+
+## 0.1.0
+
+### Minor Changes
+
+- Initial release of `@josegalre/code-standards-eslint` with modular ESLint flat configurations, custom rules, and generated rule types.

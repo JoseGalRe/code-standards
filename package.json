@@ -17,12 +17,12 @@
   "scripts": {
     "build": "vp run -r build",
     "eslint": "vp run -r eslint",
-    "eslint:check": "vp run -r eslint:check",
-    "eslint:fix": "vp run -r eslint:fix",
+    "eslint:check": "eslint ./scripts --flag unstable_native_nodejs_ts_config && vp run -F './packages/*' eslint:check",
+    "eslint:fix": "eslint ./scripts --flag unstable_native_nodejs_ts_config --fix && vp run -F './packages/*' eslint:fix",
     "inspect:eslint": "pnpm dlx @eslint/config-inspector",
     "fmt": "vp fmt",
     "fmt:check": "vp fmt --check",
-    "test": "vp run -r test",
+    "test": "vp test && vp run -F './packages/*' test",
     "test:coverage": "vp run -r test:coverage",
     "typecheck": "vp run -r typecheck"
   },

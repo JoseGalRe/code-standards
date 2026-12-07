@@ -22,18 +22,10 @@
     "source.fixAll.eslint": "explicit"
   },
   "explorer.fileNesting.patterns": {
-    "*.js": "$(capture).js, $(capture).md, $(capture).*.js, $(capture)-*.js, $(capture).d.ts, $(capture).*.d.ts",
-    "*.ts": "$(capture).ts, $(capture).md, $(capture).*.ts, $(capture)-*.ts, $(capture)-*.json, $(capture)-*.tsx",
-    "*.tsx": "$(capture).ts, $(capture).md, $(capture).*.ts, $(capture)-*.ts, $(capture).*.tsx, $(capture)-*.tsx, $(capture)-*.json, $(capture)-*.css",
-    "*.mdx": "$(capture).md",
-    ".env": ".env*",
+    "*.ts": "$(capture).ts, $(capture).*.ts, $(capture)-*.ts, $(capture)-*.json",
     ".gitignore": ".gitattributes*, .gitignore*, .git-blame-ignore",
-    "readme.mdx": "README.md, AGENTS.md",
-    "azure-pipelines.yml": "azure-pipelines*, depcheck.yml, .depcheck, GitVersion.yml, nginx.conf, *-junit.xml, *-sonar.xml, dependency-check-*",
-    "Dockerfile": "Dockerfile*, .dockerignore*, docker-compose.yml",
-    "package.json": ".browserslist*, .editorconfig*, .gitignore, .eslint*, eslint*, oxfmt*, oxlint*, cspell.json, lefthook.json, opencode.json, package*.json, tsconfig.*, pnpm*, .pnpm*, .npm*",
-    "README.md": "AGENTS.md",
-    "vite.config.ts": "vitest.config.ts, index.html"
+    "package.json": ".browserslist*, .editorconfig*, oxfmt*, oxlint*, cspell.json, opencode.json, *.config.ts, package*.json, tsconfig.*, pnpm*, .pnpm*, .npm*",
+    "README.md": "AGENTS.md, CLAUDE.md, CHANGELOG.md, LICENSE"
   },
   "prettier.enable": false,
 }

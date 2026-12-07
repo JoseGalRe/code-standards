@@ -1,3 +1,11 @@
+# Publishes @josegalre/code-standards-eslint to npm when a `v<version>` tag is pushed to GitHub, with npm trusted
+# publishing (OIDC token + provenance). Then it creates or updates the GitHub release of the tag with the matching
+# section from packages/eslint-config/CHANGELOG.md as release notes. A version already on npm is skipped, not failed.
+concurrency:
+  cancel-in-progress: false
+
+  group: publish
+
 jobs:
   publish:
     name: Publish to npm
@@ -7,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -15,9 +23,9 @@ jobs:
         uses: pnpm/setup@v3
         with:
           require-lockfile: true
-
           runtime: node@24
-          version: 12.15.0
+          version: 12.26.0
+
       - name: Check tag matches package version
         run: |
           package_version="$(node -p "require('./packages/eslint-config/package.json').version")"
@@ -27,8 +35,25 @@ jobs:
             exit 1
           fi
 
+      - id: published
+        name: Check whether npm already has this version
+        run: |
+          spec="$(node -p "const p = require('./packages/eslint-config/package.json'); p.name + '@' + p.version")"
+          if found="$(npm view --userconfig=/dev/null "$spec" version 2>"$RUNNER_TEMP/npm-view.err")" && [ -n "$found" ]; then
+            echo "$spec is already on npm: nothing to publish"
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          elif [ -z "$found" ] && ! [ -s "$RUNNER_TEMP/npm-view.err" ] || grep -q "E404" "$RUNNER_TEMP/npm-view.err"; then
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          else
+            cat "$RUNNER_TEMP/npm-view.err" >&2
+            exit 1
+          fi
+
       - name: Typecheck
         run: pnpm typecheck
+
+      - name: Lint
+        run: pnpm eslint:check
 
       - name: Test
         run: pnpm test
@@ -36,13 +61,47 @@ jobs:
       - name: Build
         run: pnpm build
 
-      - name: Publish to npm
+      - if: steps.published.outputs.exists == 'false'
+        name: Publish to npm
         run: |
           pnpm publish \
             --access public \
             --no-git-checks
         working-directory: packages/eslint-config
+
     timeout-minutes: 20
+
+  release:
+    name: Create GitHub release
+    needs: publish
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        name: Create or update the GitHub release
+        run: |
+          node scripts/release-notes.ts notes.md
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --title "$TAG" --notes-file notes.md
+          else
+            gh release create "$TAG" --verify-tag --title "$TAG" --notes-file notes.md
+          fi
+    timeout-minutes: 10
+
 name: Publish
 
 on:
@@ -50,5 +109,5 @@ on:
     tags:
       - v*
 
-permissions:
-  contents: read
+# Each job asks for what it needs.
+permissions: {}

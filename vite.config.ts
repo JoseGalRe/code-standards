@@ -11,4 +11,8 @@ export default defineConfig({
     trailingComma: 'all',
     useTabs: false,
   },
+  test: {
+    environment: 'node',
+    include: ['scripts/**/*{.,-}test.ts'],
+  },
 });
