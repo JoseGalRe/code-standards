@@ -1624,7 +1624,7 @@ export interface RuleOptions {
    * Require that function overload signatures be consecutive
    * @see https://typescript-eslint.io/rules/adjacent-overload-signatures
    */
-  '@typescript-eslint/adjacent-overload-signatures'?: Linter.RuleEntry<[]>;
+  '@typescript-eslint/adjacent-overload-signatures'?: Linter.RuleEntry<TypescriptEslintAdjacentOverloadSignatures>;
   /**
    * Require consistently using either `T[]` or `Array<T>` for arrays
    * @see https://typescript-eslint.io/rules/array-type
@@ -2610,6 +2610,11 @@ export interface RuleOptions {
    */
   'n/process-exit-as-throw'?: Linter.RuleEntry<[]>;
   /**
+   * require a timeout or signal for child processes
+   * @see https://github.com/eslint-community/eslint-plugin-n/blob/HEAD/docs/rules/require-child-process-timeout.md
+   */
+  'n/require-child-process-timeout'?: Linter.RuleEntry<[]>;
+  /**
    * require correct usage of hashbang
    * @see https://github.com/eslint-community/eslint-plugin-n/blob/HEAD/docs/rules/hashbang.md
    */
@@ -2712,6 +2717,11 @@ export interface RuleOptions {
    * @see https://sonarsource.github.io/rspec/#/rspec/S1067/javascript
    */
   'sonarjs/expression-complexity'?: Linter.RuleEntry<SonarjsExpressionComplexity>;
+  /**
+   * Links with identical accessible names should have identical targets
+   * @see https://sonarsource.github.io/rspec/#/rspec/S1101/javascript
+   */
+  'sonarjs/links-identical-texts-different-targets'?: Linter.RuleEntry<[]>;
   /**
    * Redundant pairs of parentheses should be removed
    * @deprecated
@@ -3458,7 +3468,7 @@ export interface RuleOptions {
    */
   'sonarjs/os-command'?: Linter.RuleEntry<[]>;
   /**
-   * Optional property declarations should not use both '?' and 'undefined' syntax
+   * Optional properties should not redundantly include 'undefined'
    * @see https://sonarsource.github.io/rspec/#/rspec/S4782/javascript
    */
   'sonarjs/no-redundant-optional'?: Linter.RuleEntry<[]>;
@@ -6800,6 +6810,11 @@ export interface RuleOptions {
    */
   'zod/no-duplicate-schema-methods'?: Linter.RuleEntry<[]>;
   /**
+   * Disallow repeated members in `z.union()`, `z.discriminatedUnion()`, `z.enum()` and `z.literal()`
+   * @see https://github.com/marcalexiei/eslint-zod/blob/HEAD/plugins/eslint-plugin-zod/docs/rules/no-duplicate-union-members.md
+   */
+  'zod/no-duplicate-union-members'?: Linter.RuleEntry<[]>;
+  /**
    * Disallow non-static values passed as arguments in a Zod schema expression
    * @see https://github.com/marcalexiei/eslint-zod/blob/HEAD/plugins/eslint-plugin-zod/docs/rules/no-dynamic-schema-value.md
    */
@@ -7278,7 +7293,7 @@ export interface RuleOptions {
    * Reports if JSDoc `import()` statements point to a package which is not listed in `dependencies` or `devDependencies`
    * @see https://github.com/gajus/eslint-plugin-jsdoc/blob/main/docs/rules/imports-as-dependencies.md#repos-sticky-header
    */
-  'jsdoc/imports-as-dependencies'?: Linter.RuleEntry<[]>;
+  'jsdoc/imports-as-dependencies'?: Linter.RuleEntry<JsdocImportsAsDependencies>;
   /**
    * This rule reports doc comments that only restate their attached name.
    * @see https://github.com/gajus/eslint-plugin-jsdoc/blob/main/docs/rules/informative-docs.md#repos-sticky-header
@@ -9070,7 +9085,7 @@ export interface RuleOptions {
    */
   'react-you-might-not-need-an-effect/no-event-handler'?: Linter.RuleEntry<[]>;
   /**
-   * Disallow adjusting state in an effect when a prop changes.
+   * Disallow adjusting state in an effect when an external value changes.
    * @see https://react.dev/learn/you-might-not-need-an-effect#adjusting-some-state-when-a-prop-changes
    */
   'react-you-might-not-need-an-effect/no-adjust-state-on-prop-change'?: Linter.RuleEntry<[]>;
@@ -16105,6 +16120,12 @@ type AntfuReasonableNewline = [
     objectLineLength?: number;
   },
 ];
+type TypescriptEslintAdjacentOverloadSignatures = [
+  {
+    /** Whether to ignore getters and setters, which cannot be overloaded. */
+    ignoreAccessors?: boolean;
+  },
+];
 type TypescriptEslintArrayType = [
   {
     /** The array type expected for mutable cases. */
@@ -19033,6 +19054,7 @@ type NNoUnsupportedFeaturesesSyntax = [
 type NNoUnsupportedFeaturesnodeBuiltins = [
   {
     allowExperimental?: boolean;
+    allowUnflagged?: boolean;
     ignores?: (
       | '__dirname'
       | '__filename'
@@ -21032,6 +21054,7 @@ type NShebang = [
 type SonarjsFunctionName = [
   {
     format?: string;
+    ignoreCallArgumentKeys?: boolean;
   },
 ];
 type SonarjsClassName = [
@@ -22157,7 +22180,7 @@ type ZodNoConflictingChecks = [
   {
     /** Report technically valid but almost certainly mistaken combinations */
     checkConfusingCases?: boolean;
-    /** Report provably unsatisfiable combinations — the schema can never match */
+    /** Report provably unsatisfiable combinations — the checks can never all pass */
     checkImpossibleCases?: boolean;
     /** Report checks that don't apply to the schema's base type */
     checkInapplicableChecks?: boolean;
@@ -22935,7 +22958,7 @@ type JsdocConvertToJsdocComments = [
     /**
      * An array of prefixes to allow at the beginning of a comment.
      *
-     * Defaults to `['@ts-', '@license', '@license-end', 'istanbul ', 'c8 ', 'v8 ', 'eslint', 'prettier-']`.
+     * Defaults to `['@ts-', '@license', '@license-end', 'istanbul ', 'c8 ', 'v8 ', 'eslint', 'prettier-', 'global ', 'globals ', 'exported ']`.
      *
      * Supplying your own value overrides the defaults.
      */
@@ -23074,6 +23097,27 @@ type JsdocImplementsOnClasses = [
         }
       | string
     )[];
+    /**
+     * Set to `"remove"` to have the fixer remove the `@implements` tag, or to
+     * `"type"` to have it change `@implements {Type}` to `@type {Type}` (not done
+     * when the block already has a `@type` tag or the tag has no type). Not set by
+     * default, so the rule only reports.
+     */
+    fix?: 'remove' | 'type';
+  },
+];
+type JsdocImportsAsDependencies = [
+  {
+    /** Whether packages listed in `dependencies` may be imported. Defaults to `true`. */
+    dependencies?: boolean;
+    /** Whether packages listed in `devDependencies` may be imported. Defaults to `true`. */
+    devDependencies?: boolean;
+    /**
+     * Whether packages listed in `peerDependencies` may be imported. Defaults to
+     * `false`, so that a package which is only a peer dependency is reported, as
+     * projects usually also list such packages in `devDependencies`.
+     */
+    peerDependencies?: boolean;
   },
 ];
 type JsdocInformativeDocs = [
@@ -23486,10 +23530,13 @@ type JsdocNoBadBlocks = [
      * a multi-comment block and at-sign `/* @`.
      *
      * Defaults to `['ts-check', 'ts-expect-error', 'ts-ignore', 'ts-nocheck',
-     * 'license', 'license-end', 'licstart', 'licend', 'source',]`
+     * 'license', 'license-end', 'licstart', 'licend', 'source', '__PURE__',
+     * '__NO_SIDE_EFFECTS__', 'vite-ignore',]`
      *
      * (directives that are either [used by TypeScript](https://www.typescriptlang.org/docs/handbook/intro-to-js-ts.html#ts-check)
-     * or by the [LibreJS standard](https://www.gnu.org/software/librejs/free-your-javascript.html)).
+     * or by the [LibreJS standard](https://www.gnu.org/software/librejs/free-your-javascript.html),
+     * or annotations for bundlers and minifiers (`@__PURE__`,
+     * `@__NO_SIDE_EFFECTS__`) and for Vite (`@vite-ignore`)).
      */
     ignore?: string[];
     /**
@@ -23839,6 +23886,28 @@ type JsdocRequireDescription = [
      * to cause exemption of the rule.
      */
     exemptedBy?: string[];
+    /**
+     * This option will insist that a missing description is only reported for
+     * functions / class declarations that are exported from the module.
+     * May be a boolean or object. If set to `true`, the defaults below will be
+     * used. If unset, reporting will not be limited to exports.
+     *
+     * This object supports the following optional boolean keys (`false` unless
+     * otherwise noted):
+     *
+     * - `ancestorsOnly` - Optimization to only check node ancestors to check if node is exported
+     * - `esm` - ESM exports are checked (Defaults to `true`)
+     * - `cjs` - CommonJS exports are checked (Defaults to `true`)
+     * - `window` - Window global exports are checked
+     */
+    publicOnly?:
+      | {
+          ancestorsOnly?: boolean;
+          cjs?: boolean;
+          esm?: boolean;
+          window?: boolean;
+        }
+      | boolean;
   },
 ];
 type JsdocRequireDescriptionCompleteSentence = [
@@ -24439,6 +24508,15 @@ type JsdocRequireParam = [
      * supplied as default values. Defaults to `false`.
      */
     useDefaultObjectProperties?: boolean;
+    /**
+     * Set to `true` to have the fixer document a destructured parameter which has no
+     * tags at all with a single root tag whose type lists the properties, e.g.,
+     * `@param {{bar: any}} root0` (`*` instead of `any` outside of `typescript` mode),
+     * instead of `@param root0` and `@param root0.bar`. Only applies to patterns
+     * without nested patterns or rest elements; others are fixed as before.
+     * Defaults to `false`.
+     */
+    useObjectTypeForDestructuredRoots?: boolean;
   },
 ];
 type JsdocRequireParamDescription = [
@@ -24471,6 +24549,28 @@ type JsdocRequireParamDescription = [
      * "The root object".
      */
     defaultDestructuredRootDescription?: string;
+    /**
+     * This option will insist that missing `@param` descriptions are only reported
+     * for functions that are exported from the module.
+     * May be a boolean or object. If set to `true`, the defaults below will be
+     * used. If unset, reporting will not be limited to exports.
+     *
+     * This object supports the following optional boolean keys (`false` unless
+     * otherwise noted):
+     *
+     * - `ancestorsOnly` - Optimization to only check node ancestors to check if node is exported
+     * - `esm` - ESM exports are checked (Defaults to `true`)
+     * - `cjs` - CommonJS exports are checked (Defaults to `true`)
+     * - `window` - Window global exports are checked
+     */
+    publicOnly?:
+      | {
+          ancestorsOnly?: boolean;
+          cjs?: boolean;
+          esm?: boolean;
+          window?: boolean;
+        }
+      | boolean;
     /**
      * Whether to set a default destructured root description. For example, you may
      * wish to avoid manually having to set the description for a `@param`
@@ -24732,6 +24832,28 @@ type JsdocRequireReturnsDescription = [
         }
       | string
     )[];
+    /**
+     * This option will insist that missing `@returns` descriptions are only reported
+     * for functions that are exported from the module.
+     * May be a boolean or object. If set to `true`, the defaults below will be
+     * used. If unset, reporting will not be limited to exports.
+     *
+     * This object supports the following optional boolean keys (`false` unless
+     * otherwise noted):
+     *
+     * - `ancestorsOnly` - Optimization to only check node ancestors to check if node is exported
+     * - `esm` - ESM exports are checked (Defaults to `true`)
+     * - `cjs` - CommonJS exports are checked (Defaults to `true`)
+     * - `window` - Window global exports are checked
+     */
+    publicOnly?:
+      | {
+          ancestorsOnly?: boolean;
+          cjs?: boolean;
+          esm?: boolean;
+          window?: boolean;
+        }
+      | boolean;
   },
 ];
 type JsdocRequireReturnsType = [
@@ -24832,6 +24954,29 @@ type JsdocRequireThrows = [
      * exemption of the rule.
      */
     exemptedBy?: string[];
+    /**
+     * This option will insist that a missing `@throws` is only reported for
+     * functions that are exported from the module (a `@throws` declared as
+     * `never` on a function which does throw is still reported).
+     * May be a boolean or object. If set to `true`, the defaults below will be
+     * used. If unset, reporting will not be limited to exports.
+     *
+     * This object supports the following optional boolean keys (`false` unless
+     * otherwise noted):
+     *
+     * - `ancestorsOnly` - Optimization to only check node ancestors to check if node is exported
+     * - `esm` - ESM exports are checked (Defaults to `true`)
+     * - `cjs` - CommonJS exports are checked (Defaults to `true`)
+     * - `window` - Window global exports are checked
+     */
+    publicOnly?:
+      | {
+          ancestorsOnly?: boolean;
+          cjs?: boolean;
+          esm?: boolean;
+          window?: boolean;
+        }
+      | boolean;
   },
 ];
 type JsdocRequireYields = [
@@ -25251,7 +25396,8 @@ type JsdocTextEscaping = [
   {
     /**
      * This option escapes all `<` and `&` characters (except those followed by
-     * whitespace which are treated as literals by Visual Studio Code). Defaults to
+     * whitespace which are treated as literals by Visual Studio Code, and those in
+     * Markdown code spans or fenced code, which are shown as is). Defaults to
      * `false`.
      */
     escapeHTML?: boolean;
@@ -25271,7 +25417,7 @@ type JsdocTsBanTsComment = [
       /** Whether to allow the directive if a description is present */
       | 'allow-with-description'
       | {
-          /** A regular expression indicating the format the directive should follow */
+          /** A regular expression indicating the format the directive should follow. It is compiled with the `v` flag, so a hyphen in a character class must be escaped, e.g., `[\w\-]+`. */
           descriptionFormat?: string;
         }
       | boolean;
@@ -25280,7 +25426,7 @@ type JsdocTsBanTsComment = [
       /** Whether to allow the directive if a description is present */
       | 'allow-with-description'
       | {
-          /** A regular expression indicating the format the directive should follow */
+          /** A regular expression indicating the format the directive should follow. It is compiled with the `v` flag, so a hyphen in a character class must be escaped, e.g., `[\w\-]+`. */
           descriptionFormat?: string;
         }
       | boolean;
@@ -25289,7 +25435,7 @@ type JsdocTsBanTsComment = [
       /** Whether to allow the directive if a description is present */
       | 'allow-with-description'
       | {
-          /** A regular expression indicating the format the directive should follow */
+          /** A regular expression indicating the format the directive should follow. It is compiled with the `v` flag, so a hyphen in a character class must be escaped, e.g., `[\w\-]+`. */
           descriptionFormat?: string;
         }
       | boolean;
@@ -25298,7 +25444,7 @@ type JsdocTsBanTsComment = [
       /** Whether to allow the directive if a description is present */
       | 'allow-with-description'
       | {
-          /** A regular expression indicating the format the directive should follow */
+          /** A regular expression indicating the format the directive should follow. It is compiled with the `v` flag, so a hyphen in a character class must be escaped, e.g., `[\w\-]+`. */
           descriptionFormat?: string;
         }
       | boolean;
@@ -25325,7 +25471,7 @@ type JsdocTsPreferFunctionType = [
 ];
 type JsdocTypeFormatting = [
   {
-    /** Determines how array generics are represented. Set to `angle` for the style `Array<type>` or `square` for the style `type[]`. Defaults to "square". */
+    /** Determines how array generics are represented. Set to `angle` for the style `Array<type>` or `square` for the style `type[]`. Defaults to "square". Not applied in `closure` mode, which has no `type[]` syntax. */
     arrayBrackets?: 'angle' | 'square';
     /** The space character (if any) to use after return markers (`=>`). Defaults to " ". */
     arrowFunctionPostReturnMarkerSpacing?: string;
