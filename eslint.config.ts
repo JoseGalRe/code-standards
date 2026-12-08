@@ -23,6 +23,12 @@ export default eslintConfig(
   config.custom(),
   config.overrides(),
   {
+    // The published layer keeps SonarJS's default threshold (15); this repository's own code allows more.
+    rules: {
+      'sonarjs/cognitive-complexity': ['error', 64],
+    },
+  },
+  {
     files: ['**/*-test.{ts,tsx}', '**/setup.ts'],
     rules: {
       'security/detect-non-literal-fs-filename': ['off'],

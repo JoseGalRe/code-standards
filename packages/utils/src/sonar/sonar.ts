@@ -177,11 +177,10 @@ export const sonarRuleGroups = {
 } as const satisfies Record<keyof SonarConfigInclude, RuleGroup>;
 
 /**
- * Shared SonarJS rule overrides (disabled duplicates/noisy rules and cognitive complexity threshold).
+ * Shared SonarJS rule overrides (disabled duplicates and noisy rules).
  */
 export const sonarSharedRuleOverrides: Readonly<SharedRulesMap> = {
   'sonarjs/block-scoped-var': ['off'],
-  'sonarjs/cognitive-complexity': ['error', 64],
   'sonarjs/concise-regex': ['off'],
   'sonarjs/constructor-for-side-effects': ['off'],
   'sonarjs/duplicates-in-character-class': ['off'],
