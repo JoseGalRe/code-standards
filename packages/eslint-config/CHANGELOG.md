@@ -1,9 +1,10 @@
 # @josegalre/code-standards-eslint
 
-## 0.2.0
+## 0.2.1
 
 ### Minor Changes
 
+- Both packages now share one version and are released together from a single `v<version>` tag, with one GitHub release for both; the `eslint-v<version>` and `oxlint-v<version>` tags are no longer used. 0.2.1 is the first published version with the changes below: the `eslint-v0.2.0` tag failed its lint check and published nothing.
 - `stylistic()` accepts every `configs.customize()` option of `@stylistic/eslint-plugin` except `pluginName`, plus `maxLength` (default `128`) and `files`. The layer's own rules (`brace-style`, the JSX rules, `max-len`, and `padding-line-between-statements`) follow `braceStyle`, `jsx`, `indent`, and `severity`, so options such as `semi: false`, `braceStyle: 'allman'`, `jsx: false`, or `severity: 'warn'` now apply to the whole layer. Without options the rules are unchanged except `style/multiline-ternary`, which is no longer turned off and follows `configs.customize()` (`always-multiline`).
 - `setup({ env: { browser, node } })` selects the browser and Node.js globals; both default to `true`.
 - `antfu()`, `custom()`, `javascript()`, `jsdoc()`, `node()`, `others()`, `perfectionist()`, `promise()`, `react()`, `regexp()`, `security()`, `sonar()`, `stylistic()`, `testing()`, and `unicorn()` accept `files` to replace their default globs, for example to lint `.js` and `.jsx` files.

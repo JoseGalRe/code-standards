@@ -1,5 +1,11 @@
 # @josegalre/code-standards-oxlint
 
+## 0.2.1
+
+### Patch Changes
+
+- Both packages now share one version and are released together from a single `v<version>` tag, with one GitHub release for both; the `eslint-v<version>` and `oxlint-v<version>` tags are no longer used. No changes to the package itself.
+
 ## 0.2.0
 
 ### Minor Changes
