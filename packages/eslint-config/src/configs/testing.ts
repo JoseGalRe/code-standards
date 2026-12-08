@@ -1,7 +1,16 @@
 import vitest from '@vitest/eslint-plugin';
 import testingLibrary from 'eslint-plugin-testing-library';
 
-import type { EslintConfig } from '../types.ts';
+import type { EslintConfig, FilesConfig } from '../types.ts';
+
+export type TestingConfig = FilesConfig & {
+  /**
+   * Testing Library preset (`flat/<framework>`) applied to the test files.
+   *
+   * @default 'react'
+   */
+  framework?: 'angular' | 'dom' | 'marko' | 'react' | 'svelte' | 'vue';
+};
 
 /**
  * Builds the `testing` layer of the shared ESLint flat config.
@@ -9,24 +18,27 @@ import type { EslintConfig } from '../types.ts';
  * Applies the Vitest and Testing Library recommended rules to test files and
  * `setup.ts`, and disables rules that do not apply to test-only code.
  *
+ * @param props - Optional Testing Library `framework` and `files` globs.
+ *
  * @returns The ESLint configuration for the testing layer.
  */
-export function testing() {
+export function testing(props: TestingConfig = {}) {
   const { globals } = vitest.environments.env || {};
+  const testingLibraryConfig = testingLibrary.configs?.[`flat/${props.framework ?? 'react'}`];
 
   return {
-    files: ['**/*{.,-}test.{ts,tsx}', '**/setup.ts'],
+    files: props.files ?? ['**/*{.,-}test.{ts,tsx}', '**/setup.ts'],
     languageOptions: {
       globals,
     },
     name: 'testing',
     plugins: {
       ...vitest.configs.recommended.plugins,
-      ...testingLibrary.configs?.['flat/react']?.plugins,
+      ...testingLibraryConfig?.plugins,
     },
     rules: {
       ...vitest.configs.recommended.rules,
-      ...testingLibrary.configs?.['flat/react']?.rules,
+      ...testingLibraryConfig?.rules,
       /**
        * This rule (@eslint-react/static-components) is disabled because
        * components defined within tests are intended for behavior verification

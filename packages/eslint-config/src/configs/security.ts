@@ -1,6 +1,6 @@
 import plugin from 'eslint-plugin-security';
 
-import type { EslintConfig } from '../types.ts';
+import type { EslintConfig, FilesConfig } from '../types.ts';
 
 /**
  * Builds the `security` layer of the shared ESLint flat config.
@@ -8,11 +8,13 @@ import type { EslintConfig } from '../types.ts';
  * Applies the `eslint-plugin-security` recommended rules and disables noisy or
  * duplicated detections.
  *
+ * @param props - Optional `files` globs that replace the layer default.
+ *
  * @returns The ESLint configuration for the security plugin.
  */
-export function security() {
+export function security(props: FilesConfig = {}) {
   return {
-    files: ['**/*.{ts,tsx}'],
+    files: props.files ?? ['**/*.{ts,tsx}'],
     name: 'security',
     plugins: {
       security: plugin,

@@ -8,8 +8,18 @@ declare module 'eslint' {
   }
 }
 
-export type EslintConfig = {
+export type EslintConfig = Exclude<Parameters<typeof defineConfig>[number], unknown[]> & {
   rules?: Linter.Config['rules'];
-} & Exclude<Parameters<typeof defineConfig>[number], unknown[]>;
+};
+
+/**
+ * Options of the layers that scope their rules to a set of files.
+ */
+export type FilesConfig = {
+  /**
+   * Globs the layer applies to, replacing its default (usually every `.ts` and `.tsx` file).
+   */
+  files?: string[];
+};
 
 export type { RuleOptions } from './rules.ts';

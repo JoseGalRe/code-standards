@@ -4,7 +4,7 @@ import {
   noParamDestructuring,
 } from '@josegalre/code-standards-rules';
 
-import type { EslintConfig } from '../types.ts';
+import type { EslintConfig, FilesConfig } from '../types.ts';
 
 /**
  * Builds the layer of the shared ESLint flat config.
@@ -12,11 +12,13 @@ import type { EslintConfig } from '../types.ts';
  * Registers the local rules as the `custom` plugin and enables them with the
  * repository options.
  *
+ * @param props - Optional `files` globs that replace the layer default.
+ *
  * @returns The ESLint configuration for the custom rules.
  */
-export function custom() {
+export function custom(props: FilesConfig = {}) {
   return {
-    files: ['**/*.{ts,tsx}'],
+    files: props.files ?? ['**/*.{ts,tsx}'],
     name: 'custom',
     plugins: {
       custom: {

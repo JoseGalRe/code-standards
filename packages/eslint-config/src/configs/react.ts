@@ -9,7 +9,7 @@ import doctor from 'eslint-plugin-react-doctor';
 import refresh from 'eslint-plugin-react-refresh';
 import youMightNotNeedAnEffect from 'eslint-plugin-react-you-might-not-need-an-effect';
 
-import type { EslintConfig } from '../types.ts';
+import type { EslintConfig, FilesConfig } from '../types.ts';
 import type { ReactConfigInclude as SharedReactConfigInclude } from '@josegalre/code-standards-utils/react';
 import type { RuleGroup, RuleGroupFlags } from '@josegalre/code-standards-utils/rule-groups';
 import type { Linter } from 'eslint';
@@ -17,7 +17,7 @@ import type { Linter } from 'eslint';
 /**
  * Optional rule groups of the `react` layer: the groups shared with the Oxlint config plus the ESLint-only ones.
  */
-export type ReactConfigInclude = {
+export type ReactConfigInclude = SharedReactConfigInclude & {
   /**
    * React Compiler support: lets `@eslint-react` skip rules made redundant by the
    * compiler (`compilationMode: 'infer'`).
@@ -25,9 +25,9 @@ export type ReactConfigInclude = {
    * @default false
    */
   compiler?: boolean;
-} & SharedReactConfigInclude;
+};
 
-export type ReactConfig = {
+export type ReactConfig = FilesConfig & {
   include?: ReactConfigInclude;
 };
 
@@ -96,7 +96,7 @@ export function react(props: ReactConfig = {}) {
     : undefined;
 
   return {
-    files: ['**/*.{ts,tsx}'],
+    files: props.files ?? ['**/*.{ts,tsx}'],
     name: 'react',
     plugins: {
       ...recommendedTypescript?.plugins,

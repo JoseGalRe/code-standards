@@ -1,6 +1,6 @@
 import plugin from 'eslint-plugin-n';
 
-import type { EslintConfig } from '../types.ts';
+import type { EslintConfig, FilesConfig } from '../types.ts';
 
 /**
  * Builds the `node` layer of the shared ESLint flat config.
@@ -8,13 +8,15 @@ import type { EslintConfig } from '../types.ts';
  * Applies the `eslint-plugin-n` flat recommended rules for TypeScript files
  * and disables rules covered by TypeScript or other layers.
  *
+ * @param props - Optional `files` globs that replace the layer default.
+ *
  * @returns The ESLint configuration for Node.js files.
  */
-export function node() {
+export function node(props: FilesConfig = {}) {
   const { plugins, rules } = plugin?.configs?.['flat/recommended'] || {};
 
   return {
-    files: ['**/*.ts'],
+    files: props.files ?? ['**/*.ts'],
     name: 'node',
     plugins,
     rules: {

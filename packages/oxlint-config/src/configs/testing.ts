@@ -2,6 +2,19 @@ import testingLibrary from 'eslint-plugin-testing-library';
 
 import type { DummyRuleMap, OxlintConfig } from 'oxlint';
 
+export type TestingConfig = {
+  /**
+   * Globs of the test files, replacing the default test and `setup.ts` files.
+   */
+  files?: string[];
+  /**
+   * Testing Library preset (`flat/<framework>`) applied to the test files.
+   *
+   * @default 'react'
+   */
+  framework?: 'angular' | 'dom' | 'marko' | 'react' | 'svelte' | 'vue';
+};
+
 /**
  * Builds the `testing` layer of the shared Oxlint config.
  *
@@ -9,10 +22,12 @@ import type { DummyRuleMap, OxlintConfig } from 'oxlint';
  * via `jsPlugins`, scoped to test files and `setup.ts`,
  * and disables rules that do not apply to test-only code.
  *
+ * @param props - Optional Testing Library `framework` and test `files` globs.
+ *
  * @returns The Oxlint configuration for the testing layer.
  */
-export function testing(): OxlintConfig {
-  const testingLibraryRules = testingLibrary?.configs?.['flat/react']?.rules ?? {};
+export function testing(props: TestingConfig = {}): OxlintConfig {
+  const testingLibraryRules = testingLibrary?.configs?.[`flat/${props.framework ?? 'react'}`]?.rules ?? {};
 
   return {
     jsPlugins: [{ name: 'testing-library', specifier: 'eslint-plugin-testing-library' }],
@@ -21,7 +36,7 @@ export function testing(): OxlintConfig {
         env: {
           vitest: true,
         },
-        files: ['**/*{.,-}test.{ts,tsx}', '**/setup.ts'],
+        files: props.files ?? ['**/*{.,-}test.{ts,tsx}', '**/setup.ts'],
         plugins: ['vitest'],
         rules: {
           ...testingLibraryRules,

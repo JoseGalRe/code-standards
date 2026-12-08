@@ -8,6 +8,15 @@ export type SetupConfig = {
    */
   denyWarnings?: boolean;
   /**
+   * Runtime environments whose globals are declared.
+   *
+   * @default { browser: true, node: true }
+   */
+  env?: {
+    browser?: boolean;
+    node?: boolean;
+  };
+  /**
    * Enable Oxlint native type-aware linting (`tsgolint`).
    *
    * @default true
@@ -24,7 +33,7 @@ export type SetupConfig = {
 /**
  * Builds the `setup` layer of the shared Oxlint config.
  *
- * Declares global ignore patterns, runtime environments, baseline categories,
+ * Declares global ignore patterns, the runtime environments selected by `env`, baseline categories,
  * and Oxlint execution options (`typeAware`, `typeCheck`, `denyWarnings`).
  *
  * @param props - Optional execution options for Oxlint.
@@ -32,6 +41,7 @@ export type SetupConfig = {
  * @returns The Oxlint configuration for the setup layer.
  */
 export function setup(props: SetupConfig = {}): OxlintConfig {
+  const { browser = true, node = true } = props.env ?? {};
   const {
     denyWarnings = false,
     typeAware = true,
@@ -44,15 +54,17 @@ export function setup(props: SetupConfig = {}): OxlintConfig {
       suspicious: 'warn',
     },
     env: {
-      browser: true,
+      browser,
       es2022: true,
-      node: true,
+      node,
     },
-    globals: {
-      document: 'readonly',
-      navigator: 'readonly',
-      window: 'readonly',
-    },
+    globals: browser
+      ? {
+          document: 'readonly',
+          navigator: 'readonly',
+          window: 'readonly',
+        }
+      : {},
     ignorePatterns: [
       '**/.git',
       '**/.vscode',

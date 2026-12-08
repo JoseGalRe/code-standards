@@ -1,6 +1,6 @@
 import plugin from 'eslint-plugin-jsdoc';
 
-import type { EslintConfig } from '../types.ts';
+import type { EslintConfig, FilesConfig } from '../types.ts';
 
 /**
  * Builds the `jsdoc` layer of the shared ESLint flat config.
@@ -17,13 +17,15 @@ import type { EslintConfig } from '../types.ts';
  * outside ambient contexts before consulting `definedTags`, and that report
  * conflicts with the `sort-tags` fixer on the same comment block.
  *
+ * @param props - Optional `files` globs that replace the layer default.
+ *
  * @returns The ESLint configuration for JSDoc rules.
  */
-export function jsdoc() {
+export function jsdoc(props: FilesConfig = {}) {
   const { plugins, rules } = plugin.configs['flat/recommended-typescript'] || {};
 
   return {
-    files: ['**/*.{ts,tsx}'],
+    files: props.files ?? ['**/*.{ts,tsx}'],
     name: 'jsdoc',
     plugins,
     rules: {

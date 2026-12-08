@@ -1,29 +1,48 @@
 import plugin from 'eslint-plugin-perfectionist';
 
-import type { EslintConfig } from '../types.ts';
+import type { EslintConfig, FilesConfig } from '../types.ts';
+
+export type PerfectionistConfig = {
+  /**
+   * Sort direction of every perfectionist rule.
+   *
+   * @default 'asc', or 'desc' with `type: 'line-length'`
+   */
+  order?: 'asc' | 'desc';
+  /**
+   * Sorting algorithm of every perfectionist rule.
+   *
+   * @default 'natural'
+   */
+  type?: 'alphabetical' | 'line-length' | 'natural';
+} & FilesConfig;
 
 /**
  * Builds the `perfectionist` layer of the shared ESLint flat config.
  *
- * Enables alphabetical sorting for named exports, named imports, and exports,
- * and configures import groups with the repository internal path patterns.
+ * Enables the recommended perfectionist rules and sorts named exports, named imports, imports, interfaces, JSX props,
+ * object types, objects, and union types with one sorting `type` and `order`, and configures import groups.
+ *
+ * @param props - Optional sorting options and `files` globs.
  *
  * @returns The ESLint configuration for the perfectionist plugin.
  */
-export function perfectionist() {
-  const { rules } = plugin?.configs['recommended-alphabetical'] || {};
+export function perfectionist(props: PerfectionistConfig = {}) {
+  const { type = 'natural' } = props;
+
+  const sorting = { order: props.order ?? (type === 'line-length' ? 'desc' : 'asc'), type };
+  const presetRules = Object.keys(plugin?.configs[`recommended-${type}`]?.rules ?? {});
 
   return {
-    files: ['**/*.{ts,tsx}'],
+    files: props.files ?? ['**/*.{ts,tsx}'],
     name: 'perfectionist',
     plugins: {
       perfectionist: plugin,
     },
     rules: {
-      ...rules,
+      ...Object.fromEntries(presetRules.map((rule) => [rule, ['error', sorting]])),
       'perfectionist/sort-exports': ['error', {
-        order: 'asc',
-        type: 'natural',
+        ...sorting,
       }],
       'perfectionist/sort-imports': ['error', {
         customGroups: [
@@ -48,40 +67,34 @@ export function perfectionist() {
           'type',
         ],
         newlinesBetween: 1,
+        ...sorting,
       }],
       'perfectionist/sort-interfaces': ['error', {
         groups: ['index-signature', 'unknown'],
-        order: 'asc',
-        type: 'natural',
+        ...sorting,
       }],
       'perfectionist/sort-jsx-props': ['error', {
-        order: 'asc',
-        type: 'natural',
+        ...sorting,
       }],
       /**
        * Disables sorting for modules.
        */
       'perfectionist/sort-modules': ['off'],
       'perfectionist/sort-named-exports': ['error', {
-        order: 'asc',
-        type: 'natural',
+        ...sorting,
       }],
       'perfectionist/sort-named-imports': ['error', {
-        order: 'asc',
-        type: 'natural',
+        ...sorting,
       }],
       'perfectionist/sort-object-types': ['error', {
         groups: ['index-signature', 'unknown'],
-        order: 'asc',
-        type: 'natural',
+        ...sorting,
       }],
       'perfectionist/sort-objects': ['error', {
-        order: 'asc',
-        type: 'natural',
+        ...sorting,
       }],
       'perfectionist/sort-union-types': ['error', {
-        order: 'asc',
-        type: 'natural',
+        ...sorting,
       }],
     },
   } as EslintConfig;

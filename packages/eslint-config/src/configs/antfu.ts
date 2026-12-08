@@ -1,6 +1,6 @@
 import plugin from 'eslint-plugin-antfu';
 
-import type { EslintConfig } from '../types.ts';
+import type { EslintConfig, FilesConfig } from '../types.ts';
 
 /**
  * Builds the `antfu` layer of the shared ESLint flat config.
@@ -8,11 +8,13 @@ import type { EslintConfig } from '../types.ts';
  * Enables the `eslint-plugin-antfu` chaining and list-newline rules for
  * TypeScript and TSX files.
  *
+ * @param props - Optional `files` globs that replace the layer default.
+ *
  * @returns The ESLint configuration for Antfu rules.
  */
-export function antfu() {
+export function antfu(props: FilesConfig = {}) {
   return {
-    files: ['**/*.{ts,tsx}'],
+    files: props.files ?? ['**/*.{ts,tsx}'],
     name: 'antfu',
     plugins: {
       antfu: plugin,

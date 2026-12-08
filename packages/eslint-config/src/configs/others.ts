@@ -2,7 +2,7 @@ import e18e from '@e18e/eslint-plugin';
 import deMorgan from 'eslint-plugin-de-morgan';
 import zod from 'eslint-plugin-zod';
 
-import type { EslintConfig } from '../types.ts';
+import type { EslintConfig, FilesConfig } from '../types.ts';
 
 /**
  * Builds the `others` layer of the shared ESLint flat config.
@@ -11,15 +11,17 @@ import type { EslintConfig } from '../types.ts';
  * `eslint-plugin-de-morgan`, and `eslint-plugin-zod`, with documented
  * relaxations where another layer is more comprehensive.
  *
+ * @param props - Optional `files` globs that replace the layer default.
+ *
  * @returns The ESLint configuration for other miscellaneous rules.
  */
-export function others() {
+export function others(props: FilesConfig = {}) {
   const deMorganConfig = deMorgan?.configs?.recommended || {};
   const e18eConfig = e18e?.configs?.recommended || {};
   const zodConfig = zod?.configs?.recommended || {};
 
   return {
-    files: ['**/*.{ts,tsx}'],
+    files: props.files ?? ['**/*.{ts,tsx}'],
     name: 'others',
     plugins: {
       ...e18eConfig?.plugins,

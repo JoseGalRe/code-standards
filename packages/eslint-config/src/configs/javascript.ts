@@ -1,6 +1,6 @@
 import plugin from '@eslint/js';
 
-import type { EslintConfig } from '../types.ts';
+import type { EslintConfig, FilesConfig } from '../types.ts';
 
 const { NODE_ENV = 'production' } = process.env;
 
@@ -13,11 +13,13 @@ const isProduction = NODE_ENV === 'production';
  * `no-console` is an error in production and a warning otherwise, and rules
  * covered by a more specific layer are disabled here.
  *
+ * @param props - Optional `files` globs that replace the layer default.
+ *
  * @returns The ESLint configuration for JavaScript files.
  */
-export function javascript() {
+export function javascript(props: FilesConfig = {}) {
   return {
-    files: ['**/*.{ts,tsx}'],
+    files: props.files ?? ['**/*.{ts,tsx}'],
     name: 'javascript',
     plugins: {
       js: plugin,

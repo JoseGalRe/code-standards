@@ -1,6 +1,6 @@
 import plugin from 'eslint-plugin-unicorn';
 
-import type { EslintConfig } from '../types.ts';
+import type { EslintConfig, FilesConfig } from '../types.ts';
 
 /**
  * Builds the `unicorn` layer of the shared ESLint flat config.
@@ -8,13 +8,15 @@ import type { EslintConfig } from '../types.ts';
  * Applies the `eslint-plugin-unicorn` recommended rules with documented
  * relaxations for loops, null usage, side effects, and naming conventions.
  *
+ * @param props - Optional `files` globs that replace the layer default.
+ *
  * @returns The ESLint configuration for the unicorn plugin.
  */
-export function unicorn() {
+export function unicorn(props: FilesConfig = {}) {
   const { plugins, rules } = plugin?.configs?.recommended || {};
 
   return {
-    files: ['**/*.{ts,tsx}'],
+    files: props.files ?? ['**/*.{ts,tsx}'],
     name: 'unicorn',
     plugins,
     rules: {

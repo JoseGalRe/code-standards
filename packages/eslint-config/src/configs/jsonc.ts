@@ -2,6 +2,15 @@ import plugin from 'eslint-plugin-jsonc';
 
 import type { EslintConfig } from '../types.ts';
 
+export type JsoncConfig = {
+  /**
+   * Indentation enforced by `jsonc/indent`: a number of spaces or `'tab'`.
+   *
+   * @default 2
+   */
+  indent?: 'tab' | number;
+};
+
 /**
  * Builds the `jsonc` layer of the shared ESLint flat config.
  *
@@ -9,9 +18,11 @@ import type { EslintConfig } from '../types.ts';
  * rules, and returns a second entry that allows comments in `tsconfig.json`
  * and `tsconfig.*.json` files.
  *
+ * @param props - Optional JSON indentation.
+ *
  * @returns The ESLint configuration for JSONC files.
  */
-export function jsonc() {
+export function jsonc(props: JsoncConfig = {}) {
   const [plugins, config, linter] = plugin.configs['flat/recommended-with-json'] || [];
 
   return [
@@ -24,7 +35,7 @@ export function jsonc() {
         ...linter?.rules,
         'jsonc/array-bracket-spacing': ['error', 'never'],
         'jsonc/comma-style': ['error', 'last'],
-        'jsonc/indent': ['error', 2],
+        'jsonc/indent': ['error', props.indent ?? 2],
         'jsonc/key-spacing': ['error', {
           afterColon: true,
           beforeColon: false,

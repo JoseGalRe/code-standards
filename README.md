@@ -170,10 +170,12 @@ it is not a dependency-minimal starting point.
 
 ### Scope and defaults
 
-- **TypeScript-first:** `javascript()` and `custom()` target `**/*.{ts,tsx}` by default, not `.js` or `.jsx`. Inspect the
-  [layer definitions](./packages/eslint-config/src/configs) before adapting file scopes.
+- **TypeScript-first:** `javascript()` and `custom()` target `**/*.{ts,tsx}` by default, not `.js` or `.jsx`. Most ESLint
+  layers accept `files`, for example `javascript({ files: ['**/*.{js,jsx,ts,tsx}'] })`, to change its scope.
 - **Shared globals:** `setup()` enables both browser and Node.js globals and adds common generated-directory ignores.
-  Adjust that layer if your project needs stricter environment boundaries.
+  Disable either with `setup({ env: { browser: false } })` or `setup({ env: { node: false } })`.
+- **Other options:** `perfectionist({ type, order })` changes the sorting, `testing({ framework })` picks the Testing
+  Library preset (`react` by default), and the ESLint `jsonc({ indent })` changes the JSON indentation.
 - **Repository-shaped overrides:** `overrides()` contains path-specific adjustments, including rules from other plugin
   layers. Use it with the corresponding integrations rather than as a standalone preset.
 - **Public types:** `EslintConfig` and `RuleOptions` are available from `/types` and `/core`. See the
