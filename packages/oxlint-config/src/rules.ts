@@ -9,6 +9,66 @@ export type OxlintTypedRuleEntry<T extends unknown[] = unknown[]> = T extends un
 
 export interface RuleOptions {
   /**
+   * Enforce consistent line breaks for chaining member access
+   * @see https://github.com/antfu/eslint-plugin-antfu/blob/main/src/rules/consistent-chaining.md
+   */
+  'antfu/consistent-chaining'?: OxlintTypedRuleEntry<AntfuConsistentChaining>;
+  /**
+   * Enforce consistent line breaks inside braces and parentheses
+   * @see https://github.com/antfu/eslint-plugin-antfu/blob/main/src/rules/consistent-list-newline.md
+   */
+  'antfu/consistent-list-newline'?: OxlintTypedRuleEntry<AntfuConsistentListNewline>;
+  /**
+   * Enforce Anthony's style of curly bracket
+   * @see https://github.com/antfu/eslint-plugin-antfu/blob/main/src/rules/curly.md
+   */
+  'antfu/curly'?: OxlintTypedRuleEntry<[]>;
+  /**
+   * Newline after if
+   * @see https://github.com/antfu/eslint-plugin-antfu/blob/main/src/rules/if-newline.md
+   */
+  'antfu/if-newline'?: OxlintTypedRuleEntry<[]>;
+  /**
+   * Fix duplication in imports
+   * @see https://github.com/antfu/eslint-plugin-antfu/blob/main/src/rules/import-dedupe.md
+   */
+  'antfu/import-dedupe'?: OxlintTypedRuleEntry<[]>;
+  /**
+   * Enforce consistent indentation in `unindent` template tag
+   * @see https://github.com/antfu/eslint-plugin-antfu/blob/main/src/rules/indent-unindent.md
+   */
+  'antfu/indent-unindent'?: OxlintTypedRuleEntry<AntfuIndentUnindent>;
+  /**
+   * Prevent importing modules in `dist` folder
+   * @see https://github.com/antfu/eslint-plugin-antfu/blob/main/src/rules/no-import-dist.md
+   */
+  'antfu/no-import-dist'?: OxlintTypedRuleEntry<[]>;
+  /**
+   * Prevent importing modules in `node_modules` folder by relative or absolute path
+   * @see https://github.com/antfu/eslint-plugin-antfu/blob/main/src/rules/no-import-node-modules-by-path.md
+   */
+  'antfu/no-import-node-modules-by-path'?: OxlintTypedRuleEntry<[]>;
+  /**
+   * Prevent using top-level await
+   * @see https://github.com/antfu/eslint-plugin-antfu/blob/main/src/rules/no-top-level-await.md
+   */
+  'antfu/no-top-level-await'?: OxlintTypedRuleEntry<[]>;
+  /**
+   * Do not use `exports =`
+   * @see https://github.com/antfu/eslint-plugin-antfu/blob/main/src/rules/no-ts-export-equal.md
+   */
+  'antfu/no-ts-export-equal'?: OxlintTypedRuleEntry<[]>;
+  /**
+   * Enforce multiline objects, arrays and ternaries when they are complex
+   * @see https://github.com/antfu/eslint-plugin-antfu/blob/main/src/rules/reasonable-newline.md
+   */
+  'antfu/reasonable-newline'?: OxlintTypedRuleEntry<AntfuReasonableNewline>;
+  /**
+   * Enforce top-level functions to be declared with function keyword
+   * @see https://github.com/antfu/eslint-plugin-antfu/blob/main/src/rules/top-level-function.md
+   */
+  'antfu/top-level-function'?: OxlintTypedRuleEntry<[]>;
+  /**
    * Function and method names should comply with a naming convention
    * @see https://sonarsource.github.io/rspec/#/rspec/S100/javascript
    */
@@ -7700,6 +7760,51 @@ export interface RuleOptions {
    */
   'custom/no-param-destructuring'?: OxlintTypedRuleEntry<CustomNoParamDestructuring>;
 }
+type AntfuConsistentChaining = [
+  {
+    /** Allow leading property access to be on the same line */
+    allowLeadingPropertyAccess?: boolean;
+  },
+];
+type AntfuConsistentListNewline = [
+  {
+    ArrayExpression?: boolean;
+    ArrayPattern?: boolean;
+    ArrowFunctionExpression?: boolean;
+    CallExpression?: boolean;
+    ExportNamedDeclaration?: boolean;
+    FunctionDeclaration?: boolean;
+    FunctionExpression?: boolean;
+    IfStatement?: boolean;
+    ImportDeclaration?: boolean;
+    JSONArrayExpression?: boolean;
+    JSONObjectExpression?: boolean;
+    JSXOpeningElement?: boolean;
+    NewExpression?: boolean;
+    ObjectExpression?: boolean;
+    ObjectPattern?: boolean;
+    TSFunctionType?: boolean;
+    TSInterfaceDeclaration?: boolean;
+    TSTupleType?: boolean;
+    TSTypeLiteral?: boolean;
+    TSTypeParameterDeclaration?: boolean;
+    TSTypeParameterInstantiation?: boolean;
+  },
+];
+type AntfuIndentUnindent = [
+  {
+    indent?: number;
+    tags?: string[];
+  },
+];
+type AntfuReasonableNewline = [
+  {
+    arrayLineLength?: number;
+    minArrayItems?: number;
+    minObjectProperties?: number;
+    objectLineLength?: number;
+  },
+];
 type SonarjsFunctionName = [
   {
     format?: string;

@@ -1,3 +1,4 @@
+export * from './antfu.ts';
 export * from './custom.ts';
 export * from './javascript.ts';
 export * from './jsdoc.ts';

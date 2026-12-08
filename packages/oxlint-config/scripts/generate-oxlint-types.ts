@@ -86,6 +86,7 @@ export async function generateOxlintTypes(): Promise<void> {
 
   const merged = oxlintConfig(
     oxlintConfigs.setup(),
+    oxlintConfigs.antfu(),
     oxlintConfigs.javascript(),
     oxlintConfigs.typescript(),
     oxlintConfigs.promise(),

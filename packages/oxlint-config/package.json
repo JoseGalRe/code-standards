@@ -24,6 +24,10 @@
       "types": "./dist/core.d.ts",
       "default": "./dist/core.js"
     },
+    "./antfu": {
+      "types": "./dist/configs/antfu.d.ts",
+      "default": "./dist/configs/antfu.js"
+    },
     "./custom": {
       "types": "./dist/configs/custom.d.ts",
       "default": "./dist/configs/custom.js"
@@ -128,6 +132,7 @@
   "peerDependencies": {
     "@e18e/eslint-plugin": "catalog:peers",
     "@stylistic/eslint-plugin": "catalog:peers",
+    "eslint-plugin-antfu": "catalog:peers",
     "eslint-plugin-de-morgan": "catalog:peers",
     "eslint-plugin-perfectionist": "catalog:peers",
     "eslint-plugin-react-doctor": "catalog:peers",
@@ -146,6 +151,9 @@
       "optional": true
     },
     "@stylistic/eslint-plugin": {
+      "optional": true
+    },
+    "eslint-plugin-antfu": {
       "optional": true
     },
     "eslint-plugin-de-morgan": {
@@ -194,6 +202,7 @@
     "@typescript-eslint/utils": "catalog:",
     "@vitest/coverage-v8": "catalog:",
     "eslint": "catalog:",
+    "eslint-plugin-antfu": "catalog:",
     "eslint-plugin-de-morgan": "catalog:",
     "eslint-plugin-perfectionist": "catalog:",
     "eslint-plugin-react-doctor": "catalog:",

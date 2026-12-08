@@ -124,6 +124,7 @@ With standalone Oxlint, pass the same `config.oxlintConfig(...)` call to `define
 | `/core`, `/custom`, `/plugins/custom`, `/types`                                   | Native / built-in JS plugin          | None                                                                                                            |
 | `/setup`, `/javascript`, `/typescript`, `/promise`, `/node`, `/unicorn`, `/jsdoc` | Native Rust                          | None                                                                                                            |
 | `/overrides`                                                                      | Overrides only                       | None; compose with the layers whose rules are overridden                                                        |
+| `/antfu`                                                                          | `jsPlugins`                          | `eslint-plugin-antfu`                                                                                           |
 | `/others`                                                                         | `jsPlugins`                          | `@e18e/eslint-plugin`, `eslint-plugin-de-morgan`, `eslint-plugin-zod`                                           |
 | `/perfectionist`                                                                  | `jsPlugins`                          | `eslint-plugin-perfectionist`                                                                                   |
 | `/react`                                                                          | Native Rust + `jsPlugins`            | `eslint-plugin-react-doctor`, `eslint-plugin-react-refresh`, `eslint-plugin-react-you-might-not-need-an-effect` |
@@ -140,8 +141,8 @@ Rules that cannot run cleanly in Oxlint are explicitly turned off or omitted wit
 - **Type-aware JS plugins**: Oxlint executes type-aware linting natively (`options.typeAware: true`) via Rust/`tsgolint`, and does not expose `typescript-eslint`'s `parserServices` to JS plugins:
   - `e18e/no-indexof-equality` is disabled in `/others` because it throws when `parserServices` is absent.
   - `@eslint-react/eslint-plugin` is omitted from `/react` for the same reason; Oxlint's native `react`, `react-perf`, and `jsx-a11y` plugins cover hooks, DOM safety, and JSX checks instead.
-- **Non-JS/TS parsers**: Oxlint only parses JavaScript, TypeScript, JSX, and TSX, so `eslint-plugin-jsonc` and `eslint-plugin-yml` are not included (including `package.json` `jsonc/*` rules in `/overrides`).
-- **Formatting**: `eslint-plugin-antfu` is omitted assuming `vp fmt` (`oxfmt`) handles formatting. `@stylistic/eslint-plugin` is available as the opt-in `/stylistic` layer for projects that enforce style through lint rules instead; do not combine it with `vp fmt` on the same files, because each rewrites the other's output. `perfectionist/sort-imports` defaults to `off` to avoid conflicting with `fmt.sortImports` (opt in via `perfectionist({ sortImports: true })`).
+- **Non-JS/TS parsers**: Oxlint only parses JavaScript, TypeScript, JSX, and TSX, so `eslint-plugin-jsonc` and `eslint-plugin-yml` are not included (including `package.json` `jsonc/*` rules in `/overrides`): they need their own parsers, which JS plugins cannot provide. Format JSON and YAML with `vp fmt` instead, as in [Stylistic rules and formatting](#stylistic-rules-and-formatting).
+- **Formatting**: `@stylistic/eslint-plugin` and `eslint-plugin-antfu` are the opt-in `/stylistic` and `/antfu` layers for projects that enforce JavaScript and TypeScript style through lint rules. Do not let `vp fmt` format the same files, because each rewrites the other's output; limit it to JSON and YAML as in [Stylistic rules and formatting](#stylistic-rules-and-formatting). `perfectionist/sort-imports` defaults to `off` to avoid conflicting with `fmt.sortImports` (opt in via `perfectionist({ sortImports: true })`).
 - **React version**: Oxlint requires a semver string in `settings.react.version` (`"detect"` fails config parsing). `/react` defaults to `"18.3"` (or `"19.0"` when `include.react19` is enabled) and accepts a custom `version`.
 
 ### Custom rules
@@ -157,26 +158,80 @@ They are the same implementations as the ESLint package's `custom()` layer, kept
 documentation and tests. Oxlint applies autofixes in a single pass, so `custom/no-param-destructuring` may need a second
 `--fix` run: the first one extracts the named parameter type and the second moves the destructuring into the body.
 
-### Stylistic rules
+### Stylistic rules and formatting
 
 `stylistic()` loads `@stylistic/eslint-plugin` as `style` with the same rules and options as the ESLint package's layer:
 2-space indentation, single quotes, semicolons, 1TBS braces, parenthesized arrow parameters, JSX rules, consistent quoted
 props, and a 128-column limit by default. It accepts every option of the plugin's
 [`configs.customize()`](https://eslint.style/guide/config-presets#configuration-factory) except `pluginName`, plus
-`maxLength`:
+`maxLength`. `antfu()` adds the ESLint package's `eslint-plugin-antfu` rules (`consistent-chaining` and
+`consistent-list-newline`); their fixes only break or join lines, so use it together with `stylistic()`.
+
+These layers replace a formatter for JavaScript and TypeScript. Oxlint does not read JSON or YAML, so keep `vp fmt`
+(`oxfmt`) for those files only, with `fmt.ignorePatterns`:
 
 ```ts
 import { oxlintConfig } from '@josegalre/code-standards-oxlint/core';
+import { antfu } from '@josegalre/code-standards-oxlint/antfu';
+import { setup } from '@josegalre/code-standards-oxlint/setup';
 import { stylistic } from '@josegalre/code-standards-oxlint/stylistic';
 import { defineConfig } from 'vite-plus';
 
 export default defineConfig({
-  lint: oxlintConfig(stylistic({ braceStyle: 'stroustrup', indent: 4, maxLength: 100, semi: false })),
+  fmt: {
+    // Ignore everything, then bring back directories and the files Oxlint cannot read.
+    ignorePatterns: ['*', '!*/', '!*.json', '!*.jsonc', '!*.yml', '!*.yaml'],
+  },
+  lint: oxlintConfig(setup(), stylistic({ maxLength: 100 }), antfu()),
 });
 ```
 
-Use it instead of a formatter, not alongside one. Oxlint applies autofixes in a single pass, so a file with many style
-violations can need more than one `--fix` run.
+`'!*/'` is required: without it `'*'` also ignores every directory, and nothing below the root is formatted. Add
+`'!*.md'` to keep formatting Markdown. With standalone Oxlint, install the `oxfmt` package and put the same
+`ignorePatterns` in `.oxfmtrc.json`.
+
+Oxlint applies autofixes in a single pass, and fixes that touch the same code wait for the next one, so a file with many
+style violations can need two or three `--fix` runs (or saves in the editor).
+
+### VS Code
+
+The [Oxc extension](https://marketplace.visualstudio.com/items?itemName=oxc.oxc-vscode) (`oxc.oxc-vscode`) runs
+`vp lint --lsp` and `vp fmt --lsp` from the project's `vite-plus`, so the editor uses the `lint` and `fmt` fields of
+`vite.config.ts`, JS plugins included. Standalone projects use their local `oxlint` and `oxfmt` packages and config
+files instead. For the setup above, recommend the extension in `.vscode/extensions.json`:
+
+```json
+{
+  "recommendations": ["oxc.oxc-vscode"]
+}
+```
+
+and configure saving in `.vscode/settings.json`:
+
+```jsonc
+{
+  // No formatter runs on save by itself: the code actions below decide what changes.
+  "editor.formatOnSave": false,
+  "editor.codeActionsOnSave": {
+    // Formats with oxfmt, but only where it is the default formatter: JSON and YAML below.
+    "source.format.oxc": "always",
+    // Then applies the Oxlint fixes, `style/*` and `antfu/*` included.
+    "source.fixAll.oxc": "always",
+  },
+  "[json]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+  "[jsonc]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+  "[yaml]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+}
+```
+
+- `source.format.oxc` runs **Format Document**, and only for languages whose default formatter is `oxc.oxc-vscode`. In
+  JavaScript and TypeScript files it does nothing, so lint fixes are the only changes there. Listing it before
+  `source.fixAll.oxc` formats first and fixes after.
+- Keep `editor.formatOnSave` off: with it on, VS Code can run another formatter it finds for TypeScript, such as its
+  built-in one, which fights the `style/*` rules.
+- Keep the `[language]` blocks in line with `fmt.ignorePatterns`: oxfmt also skips ignored files when the editor asks.
+  Add `"[markdown]"` together with `'!*.md'`.
+- Each save applies one pass of fixes; save again if diagnostics remain.
 
 ### Public types
 

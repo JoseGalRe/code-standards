@@ -17,6 +17,7 @@ describe('oxlintConfig end-to-end', () => {
     try {
       const fullConfig = config.oxlintConfig(
         config.setup({ typeAware: false }),
+        config.antfu(),
         config.javascript(),
         config.typescript(),
         config.promise(),
