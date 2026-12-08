@@ -33,7 +33,6 @@ export function changelogSection(changelog: string, version: string): null | str
  * Supported tag formats:
  * - `oxlint-v<version>` -> `packages/oxlint-config`
  * - `eslint-v<version>` -> `packages/eslint-config`
- * - `v<version>` -> `packages/eslint-config` (backwards-compatible default)
  *
  * @param tag Git tag name (`GITHUB_REF_NAME`).
  *
@@ -51,13 +50,6 @@ export function resolveReleaseTarget(tag: string): null | ReleaseTarget {
     return {
       packageDir: 'packages/eslint-config',
       version: tag.slice('eslint-v'.length),
-    };
-  }
-
-  if (tag.startsWith('v') && tag.length > 1) {
-    return {
-      packageDir: 'packages/eslint-config',
-      version: tag.slice(1),
     };
   }
 

@@ -1,4 +1,4 @@
-# Publishes the matching workspace package to npm when a release tag (`v*`, `eslint-v*`, or `oxlint-v*`) is pushed
+# Publishes the matching workspace package to npm when a release tag (`eslint-v*` or `oxlint-v*`) is pushed
 # to GitHub, with npm trusted publishing (OIDC token + provenance). Then it creates or updates the GitHub release of
 # the tag with the matching section from that package's CHANGELOG.md as release notes. A version already on npm is
 # skipped, not failed.
@@ -46,17 +46,29 @@ jobs:
             exit 1
           fi
 
-      - name: Typecheck
-        run: pnpm typecheck
+      # Only the released package and the internal workspace packages it bundles (`<name>...`) are checked and built.
+      - env:
+          PACKAGE_NAME: ${{ steps.target.outputs.package_name }}
+        name: Typecheck
+        run: pnpm exec vp run --fail-if-no-match -F "$PACKAGE_NAME..." typecheck
 
-      - name: Lint
-        run: pnpm eslint:check
+      - env:
+          PACKAGE_NAME: ${{ steps.target.outputs.package_name }}
+        name: Lint
+        run: pnpm exec vp run --fail-if-no-match -F "$PACKAGE_NAME..." eslint:check
 
-      - name: Test
-        run: pnpm test
+      - env:
+          PACKAGE_NAME: ${{ steps.target.outputs.package_name }}
+        name: Test
+        run: pnpm exec vp run --fail-if-no-match -F "$PACKAGE_NAME..." test
 
-      - name: Build
-        run: pnpm build
+      - name: Test release scripts
+        run: pnpm exec vp test
+
+      - env:
+          PACKAGE_NAME: ${{ steps.target.outputs.package_name }}
+        name: Build
+        run: pnpm exec vp run --fail-if-no-match -F "$PACKAGE_NAME..." build
 
       - if: steps.published.outputs.exists == 'false'
         name: Publish to npm
@@ -104,7 +116,6 @@ name: Publish
 on:
   push:
     tags:
-      - v*
       - eslint-v*
       - oxlint-v*
 

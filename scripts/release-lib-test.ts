@@ -31,7 +31,7 @@ describe('changelogSection', () => {
 });
 
 describe('resolveReleaseTarget', () => {
-  it('maps package-prefixed and legacy tags to their package directories', () => {
+  it('maps package-prefixed tags to their package directories', () => {
     expect(resolveReleaseTarget('oxlint-v0.1.0')).toEqual({
       packageDir: 'packages/oxlint-config',
       version: '0.1.0',
@@ -41,15 +41,11 @@ describe('resolveReleaseTarget', () => {
       packageDir: 'packages/eslint-config',
       version: '0.2.0',
     });
-
-    expect(resolveReleaseTarget('v0.1.5')).toEqual({
-      packageDir: 'packages/eslint-config',
-      version: '0.1.5',
-    });
   });
 
   it('returns null for unsupported or empty tag formats', () => {
-    expect(resolveReleaseTarget('v')).toBeNull();
+    expect(resolveReleaseTarget('v0.1.5')).toBeNull();
+    expect(resolveReleaseTarget('eslint-v')).toBeNull();
     expect(resolveReleaseTarget('oxlint-v')).toBeNull();
     expect(resolveReleaseTarget('release-1.0.0')).toBeNull();
   });
