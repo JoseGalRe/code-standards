@@ -1,14 +1,16 @@
-# Publishes @josegalre/code-standards-eslint to npm when a `v<version>` tag is pushed to GitHub, with npm trusted
-# publishing (OIDC token + provenance). Then it creates or updates the GitHub release of the tag with the matching
-# section from packages/eslint-config/CHANGELOG.md as release notes. A version already on npm is skipped, not failed.
+# Publishes the matching workspace package to npm when a release tag (`v*`, `eslint-v*`, or `oxlint-v*`) is pushed
+# to GitHub, with npm trusted publishing (OIDC token + provenance). Then it creates or updates the GitHub release of
+# the tag with the matching section from that package's CHANGELOG.md as release notes. A version already on npm is
+# skipped, not failed.
 concurrency:
   cancel-in-progress: false
-
-  group: publish
+  group: publish-${{ github.ref_name }}
 
 jobs:
   publish:
     name: Publish to npm
+    outputs:
+      package_dir: ${{ steps.target.outputs.package_dir }}
     permissions:
       contents: read
       id-token: write
@@ -26,19 +28,14 @@ jobs:
           runtime: node@24
           version: 12.26.0
 
-      - name: Check tag matches package version
-        run: |
-          package_version="$(node -p "require('./packages/eslint-config/package.json').version")"
-          tag_version="${GITHUB_REF_NAME#v}"
-          if [[ "$tag_version" != "$package_version" ]]; then
-            echo "::error::Tag $GITHUB_REF_NAME does not match @josegalre/code-standards-eslint@$package_version"
-            exit 1
-          fi
+      - id: target
+        name: Resolve package from tag
+        run: node scripts/release-target.ts "$GITHUB_REF_NAME" >> "$GITHUB_OUTPUT"
 
       - id: published
         name: Check whether npm already has this version
         run: |
-          spec="$(node -p "const p = require('./packages/eslint-config/package.json'); p.name + '@' + p.version")"
+          spec="${{ steps.target.outputs.package_name }}@${{ steps.target.outputs.package_version }}"
           if found="$(npm view --userconfig=/dev/null "$spec" version 2>"$RUNNER_TEMP/npm-view.err")" && [ -n "$found" ]; then
             echo "$spec is already on npm: nothing to publish"
             echo "exists=true" >> "$GITHUB_OUTPUT"
@@ -67,8 +64,7 @@ jobs:
           pnpm publish \
             --access public \
             --no-git-checks
-        working-directory: packages/eslint-config
-
+        working-directory: ${{ steps.target.outputs.package_dir }}
     timeout-minutes: 20
 
   release:
@@ -91,10 +87,11 @@ jobs:
 
       - env:
           GH_TOKEN: ${{ github.token }}
+          PACKAGE_DIR: ${{ needs.publish.outputs.package_dir }}
           TAG: ${{ github.ref_name }}
         name: Create or update the GitHub release
         run: |
-          node scripts/release-notes.ts notes.md
+          node scripts/release-notes.ts notes.md "$PACKAGE_DIR"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release edit "$TAG" --title "$TAG" --notes-file notes.md
           else
@@ -108,6 +105,8 @@ on:
   push:
     tags:
       - v*
+      - eslint-v*
+      - oxlint-v*
 
 # Each job asks for what it needs.
 permissions: {}
