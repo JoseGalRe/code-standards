@@ -1,6 +1,7 @@
 import plugin from '@stylistic/eslint-plugin';
 
 import type { EslintConfig } from '../types.ts';
+import type { StylisticCustomizeOptions } from '@stylistic/eslint-plugin';
 
 /**
  * Builds the `style` layer of the shared ESLint flat config.
@@ -9,16 +10,19 @@ import type { EslintConfig } from '../types.ts';
  * indentation, single quotes, semicolons, 1TBS braces, JSX spacing, and the
  * 128-column limit.
  *
+ * @param config Optional configuration to customize the stylistic rules.
+ *
  * @returns The ESLint configuration for the stylistic plugin.
  */
-export function stylistic() {
-  const config = plugin.configs.customize({
+export function stylistic(config?: StylisticCustomizeOptions) {
+  const internalConfig = plugin.configs.customize({
     indent: 2,
     jsx: true,
     pluginName: 'style',
     quoteProps: 'consistent',
     quotes: 'single',
     semi: true,
+    ...config,
   });
 
   return {
@@ -28,7 +32,7 @@ export function stylistic() {
       style: plugin,
     },
     rules: {
-      ...config.rules,
+      ...internalConfig.rules,
       'style/arrow-parens': ['error', 'always'],
       'style/brace-style': ['error', '1tbs'],
       'style/jsx-closing-bracket-location': ['error', {
@@ -51,7 +55,6 @@ export function stylistic() {
           delimiter: 'semi',
         },
       }],
-      'style/multiline-ternary': ['off'],
       'style/padding-line-between-statements': ['error', {
         blankLine: 'always',
         next: ['*'],
