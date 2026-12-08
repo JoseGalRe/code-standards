@@ -1,7 +1,7 @@
 {
   "name": "@josegalre/code-standards-oxlint",
   "type": "module",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Shared Oxlint config for code standards",
   "author": "Jose Adolfo Galdamez <jose@galre.dev>",
   "license": "MIT",
