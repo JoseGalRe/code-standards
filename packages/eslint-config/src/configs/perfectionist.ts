@@ -2,7 +2,7 @@ import plugin from 'eslint-plugin-perfectionist';
 
 import type { EslintConfig, FilesConfig } from '../types.ts';
 
-export type PerfectionistConfig = {
+export type PerfectionistConfig = FilesConfig & {
   /**
    * Sort direction of every perfectionist rule.
    *
@@ -15,7 +15,7 @@ export type PerfectionistConfig = {
    * @default 'natural'
    */
   type?: 'alphabetical' | 'line-length' | 'natural';
-} & FilesConfig;
+};
 
 /**
  * Builds the `perfectionist` layer of the shared ESLint flat config.
