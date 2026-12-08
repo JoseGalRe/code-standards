@@ -121,3 +121,6 @@ on:
 
 # Each job asks for what it needs.
 permissions: {}
+
+# Without it, GitHub titles a run with the tagged commit's message or just the workflow name.
+run-name: Publish ${{ github.ref_name }}
