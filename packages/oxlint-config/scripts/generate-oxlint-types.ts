@@ -98,6 +98,7 @@ export async function generateOxlintTypes(): Promise<void> {
     oxlintConfigs.others(),
     oxlintConfigs.perfectionist(),
     oxlintConfigs.react({ include: { refresh: true, youMightNotNeedAnEffect: true } }),
+    oxlintConfigs.stylistic(),
     oxlintConfigs.testing(),
     oxlintConfigs.custom(),
     oxlintConfigs.overrides(),

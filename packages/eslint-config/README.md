@@ -87,6 +87,23 @@ All layers are named exports from their corresponding subpath. ESLint is require
 Integrations can have their own peer requirements, such as TypeScript. Respect those packages' peer ranges too.
 The local development installation deliberately includes all plugins to test the complete export surface.
 
+### Stylistic options
+
+`stylistic()` registers `@stylistic/eslint-plugin` as `style` with this repository's defaults: 2-space indentation,
+single quotes, semicolons, 1TBS braces, parenthesized arrow parameters, JSX rules, consistent quoted props, and a
+128-column limit. It accepts every option of the plugin's
+[`configs.customize()`](https://eslint.style/guide/config-presets#configuration-factory) except `pluginName`, plus
+`maxLength`; the layer's own rules (`brace-style`, the JSX rules, `max-len`, and `padding-line-between-statements`) follow
+the same options and `severity`:
+
+```ts
+import { stylistic } from '@josegalre/code-standards-eslint/stylistic';
+
+export default [stylistic({ braceStyle: 'stroustrup', indent: 4, maxLength: 100, semi: false })];
+```
+
+The `@josegalre/code-standards-oxlint` package provides the same layer for Oxlint.
+
 ### Custom rules with TypeScript
 
 The custom layer itself imports no external plugin. Select a TypeScript parser when linting TypeScript syntax:

@@ -12,7 +12,8 @@
     "./merge": "./src/merge/index.ts",
     "./react": "./src/react/index.ts",
     "./rule-groups": "./src/rule-groups/index.ts",
-    "./sonar": "./src/sonar/index.ts"
+    "./sonar": "./src/sonar/index.ts",
+    "./stylistic": "./src/stylistic/index.ts"
   },
   "engines": {
     "pnpm": ">=12.14.0",
@@ -27,6 +28,7 @@
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "devDependencies": {
+    "@stylistic/eslint-plugin": "catalog:",
     "@types/node": "catalog:",
     "@vitest/coverage-v8": "catalog:",
     "eslint": "catalog:",

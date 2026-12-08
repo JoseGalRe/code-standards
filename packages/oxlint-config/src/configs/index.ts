@@ -11,6 +11,7 @@ export * from './regexp.ts';
 export * from './security.ts';
 export * from './setup.ts';
 export * from './sonar.ts';
+export * from './stylistic.ts';
 export * from './testing.ts';
 export * from './typescript.ts';
 export * from './unicorn.ts';

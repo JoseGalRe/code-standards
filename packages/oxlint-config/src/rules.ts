@@ -7055,6 +7055,494 @@ export interface RuleOptions {
    */
   'react-you-might-not-need-an-effect/no-initialize-state'?: OxlintTypedRuleEntry<[]>;
   /**
+   * Enforce linebreaks after opening and before closing array brackets
+   * @deprecated
+   * @see https://eslint.style/rules/array-bracket-newline
+   */
+  'style/array-bracket-newline'?: OxlintTypedRuleEntry<StyleArrayBracketNewline>;
+  /**
+   * Enforce consistent spacing inside array brackets
+   * @deprecated
+   * @see https://eslint.style/rules/array-bracket-spacing
+   */
+  'style/array-bracket-spacing'?: OxlintTypedRuleEntry<StyleArrayBracketSpacing>;
+  /**
+   * Enforce line breaks after each array element
+   * @deprecated
+   * @see https://eslint.style/rules/array-element-newline
+   */
+  'style/array-element-newline'?: OxlintTypedRuleEntry<StyleArrayElementNewline>;
+  /**
+   * Require parentheses around arrow function arguments
+   * @see https://eslint.style/rules/arrow-parens
+   */
+  'style/arrow-parens'?: OxlintTypedRuleEntry<StyleArrowParens>;
+  /**
+   * Enforce consistent spacing before and after the arrow in arrow functions
+   * @see https://eslint.style/rules/arrow-spacing
+   */
+  'style/arrow-spacing'?: OxlintTypedRuleEntry<StyleArrowSpacing>;
+  /**
+   * Disallow or enforce spaces inside of blocks after opening block and before closing block
+   * @see https://eslint.style/rules/block-spacing
+   */
+  'style/block-spacing'?: OxlintTypedRuleEntry<StyleBlockSpacing>;
+  /**
+   * Enforce consistent brace style for blocks
+   * @see https://eslint.style/rules/brace-style
+   */
+  'style/brace-style'?: OxlintTypedRuleEntry<StyleBraceStyle>;
+  /**
+   * Require or disallow trailing commas
+   * @see https://eslint.style/rules/comma-dangle
+   */
+  'style/comma-dangle'?: OxlintTypedRuleEntry<StyleCommaDangle>;
+  /**
+   * Enforce consistent spacing before and after commas
+   * @see https://eslint.style/rules/comma-spacing
+   */
+  'style/comma-spacing'?: OxlintTypedRuleEntry<StyleCommaSpacing>;
+  /**
+   * Enforce consistent comma style
+   * @see https://eslint.style/rules/comma-style
+   */
+  'style/comma-style'?: OxlintTypedRuleEntry<StyleCommaStyle>;
+  /**
+   * Enforce consistent spacing inside computed property brackets
+   * @see https://eslint.style/rules/computed-property-spacing
+   */
+  'style/computed-property-spacing'?: OxlintTypedRuleEntry<StyleComputedPropertySpacing>;
+  /**
+   * Enforce consistent line breaks after opening and before closing braces
+   * @see https://eslint.style/rules/curly-newline
+   */
+  'style/curly-newline'?: OxlintTypedRuleEntry<StyleCurlyNewline>;
+  /**
+   * Enforce consistent newlines before and after dots
+   * @see https://eslint.style/rules/dot-location
+   */
+  'style/dot-location'?: OxlintTypedRuleEntry<StyleDotLocation>;
+  /**
+   * Require or disallow newline at the end of files
+   * @see https://eslint.style/rules/eol-last
+   */
+  'style/eol-last'?: OxlintTypedRuleEntry<StyleEolLast>;
+  /**
+   * Enforce line breaks between arguments of a function call
+   * @deprecated
+   * @see https://eslint.style/rules/function-call-argument-newline
+   */
+  'style/function-call-argument-newline'?: OxlintTypedRuleEntry<StyleFunctionCallArgumentNewline>;
+  /**
+   * Require or disallow spacing between function identifiers and their invocations
+   * @see https://eslint.style/rules/function-call-spacing
+   */
+  'style/function-call-spacing'?: OxlintTypedRuleEntry<StyleFunctionCallSpacing>;
+  /**
+   * Enforce consistent line breaks inside function parentheses
+   * @deprecated
+   * @see https://eslint.style/rules/function-paren-newline
+   */
+  'style/function-paren-newline'?: OxlintTypedRuleEntry<StyleFunctionParenNewline>;
+  /**
+   * Enforce consistent spacing around `*` operators in generator functions
+   * @see https://eslint.style/rules/generator-star-spacing
+   */
+  'style/generator-star-spacing'?: OxlintTypedRuleEntry<StyleGeneratorStarSpacing>;
+  /**
+   * Enforce the location of arrow function bodies
+   * @see https://eslint.style/rules/implicit-arrow-linebreak
+   */
+  'style/implicit-arrow-linebreak'?: OxlintTypedRuleEntry<StyleImplicitArrowLinebreak>;
+  /**
+   * Enforce consistent indentation
+   * @see https://eslint.style/rules/indent
+   */
+  'style/indent'?: OxlintTypedRuleEntry<StyleIndent>;
+  /**
+   * Indentation for binary operators
+   * @see https://eslint.style/rules/indent-binary-ops
+   */
+  'style/indent-binary-ops'?: OxlintTypedRuleEntry<StyleIndentBinaryOps>;
+  /**
+   * Enforce or disallow spaces inside of curly braces in JSX attributes and expressions
+   * @see https://eslint.style/rules/jsx-child-element-spacing
+   */
+  'style/jsx-child-element-spacing'?: OxlintTypedRuleEntry<[]>;
+  /**
+   * Enforce closing bracket location in JSX
+   * @see https://eslint.style/rules/jsx-closing-bracket-location
+   */
+  'style/jsx-closing-bracket-location'?: OxlintTypedRuleEntry<StyleJsxClosingBracketLocation>;
+  /**
+   * Enforce closing tag location for multiline JSX
+   * @see https://eslint.style/rules/jsx-closing-tag-location
+   */
+  'style/jsx-closing-tag-location'?: OxlintTypedRuleEntry<StyleJsxClosingTagLocation>;
+  /**
+   * Disallow unnecessary JSX expressions when literals alone are sufficient or enforce JSX expressions on literals in JSX children or attributes
+   * @see https://eslint.style/rules/jsx-curly-brace-presence
+   */
+  'style/jsx-curly-brace-presence'?: OxlintTypedRuleEntry<StyleJsxCurlyBracePresence>;
+  /**
+   * Enforce consistent linebreaks in curly braces in JSX attributes and expressions
+   * @see https://eslint.style/rules/jsx-curly-newline
+   */
+  'style/jsx-curly-newline'?: OxlintTypedRuleEntry<StyleJsxCurlyNewline>;
+  /**
+   * Enforce or disallow spaces inside of curly braces in JSX attributes and expressions
+   * @see https://eslint.style/rules/jsx-curly-spacing
+   */
+  'style/jsx-curly-spacing'?: OxlintTypedRuleEntry<StyleJsxCurlySpacing>;
+  /**
+   * Enforce or disallow spaces around equal signs in JSX attributes
+   * @see https://eslint.style/rules/jsx-equals-spacing
+   */
+  'style/jsx-equals-spacing'?: OxlintTypedRuleEntry<StyleJsxEqualsSpacing>;
+  /**
+   * Enforce proper position of the first property in JSX
+   * @see https://eslint.style/rules/jsx-first-prop-new-line
+   */
+  'style/jsx-first-prop-new-line'?: OxlintTypedRuleEntry<StyleJsxFirstPropNewLine>;
+  /**
+   * Enforce line breaks before and after JSX elements when they are used as arguments to a function.
+   * @see https://eslint.style/rules/jsx-function-call-newline
+   */
+  'style/jsx-function-call-newline'?: OxlintTypedRuleEntry<StyleJsxFunctionCallNewline>;
+  /**
+   * Enforce props indentation in JSX
+   * @see https://eslint.style/rules/jsx-indent-props
+   */
+  'style/jsx-indent-props'?: OxlintTypedRuleEntry<StyleJsxIndentProps>;
+  /**
+   * Enforce maximum of props on a single line in JSX
+   * @see https://eslint.style/rules/jsx-max-props-per-line
+   */
+  'style/jsx-max-props-per-line'?: OxlintTypedRuleEntry<StyleJsxMaxPropsPerLine>;
+  /**
+   * Require or prevent a new line after jsx elements and expressions.
+   * @see https://eslint.style/rules/jsx-newline
+   */
+  'style/jsx-newline'?: OxlintTypedRuleEntry<StyleJsxNewline>;
+  /**
+   * Require one JSX element per line
+   * @see https://eslint.style/rules/jsx-one-expression-per-line
+   */
+  'style/jsx-one-expression-per-line'?: OxlintTypedRuleEntry<StyleJsxOneExpressionPerLine>;
+  /**
+   * Enforce PascalCase for user-defined JSX components
+   * @see https://eslint.style/rules/jsx-pascal-case
+   */
+  'style/jsx-pascal-case'?: OxlintTypedRuleEntry<StyleJsxPascalCase>;
+  /**
+   * Enforce consistent line break styles for JSX props
+   * @see https://eslint.style/rules/jsx-props-style
+   */
+  'style/exp-jsx-props-style'?: OxlintTypedRuleEntry<StyleExpJsxPropsStyle>;
+  /**
+   * Enforce the consistent use of either double or single quotes in JSX attributes
+   * @see https://eslint.style/rules/jsx-quotes
+   */
+  'style/jsx-quotes'?: OxlintTypedRuleEntry<StyleJsxQuotes>;
+  /**
+   * Disallow extra closing tags for components without children
+   * @see https://eslint.style/rules/jsx-self-closing-comp
+   */
+  'style/jsx-self-closing-comp'?: OxlintTypedRuleEntry<StyleJsxSelfClosingComp>;
+  /**
+   * Enforce shorthand for boolean JSX attributes.
+   * @see https://eslint.style/rules/jsx-shorthand-boolean
+   */
+  'style/jsx-shorthand-boolean'?: OxlintTypedRuleEntry<[]>;
+  /**
+   * Enforce shorthand fragment syntax.
+   * @see https://eslint.style/rules/jsx-shorthand-fragment
+   */
+  'style/jsx-shorthand-fragment'?: OxlintTypedRuleEntry<[]>;
+  /**
+   * Enforce whitespace in and around the JSX opening and closing brackets
+   * @see https://eslint.style/rules/jsx-tag-spacing
+   */
+  'style/jsx-tag-spacing'?: OxlintTypedRuleEntry<StyleJsxTagSpacing>;
+  /**
+   * Disallow missing parentheses around multiline JSX
+   * @see https://eslint.style/rules/jsx-wrap-multilines
+   */
+  'style/jsx-wrap-multilines'?: OxlintTypedRuleEntry<StyleJsxWrapMultilines>;
+  /**
+   * Enforce consistent spacing between property names and type annotations in types and interfaces
+   * @see https://eslint.style/rules/key-spacing
+   */
+  'style/key-spacing'?: OxlintTypedRuleEntry<StyleKeySpacing>;
+  /**
+   * Enforce consistent spacing before and after keywords
+   * @see https://eslint.style/rules/keyword-spacing
+   */
+  'style/keyword-spacing'?: OxlintTypedRuleEntry<StyleKeywordSpacing>;
+  /**
+   * Enforce position of line comments
+   * @see https://eslint.style/rules/line-comment-position
+   */
+  'style/line-comment-position'?: OxlintTypedRuleEntry<StyleLineCommentPosition>;
+  /**
+   * Enforce consistent linebreak style
+   * @see https://eslint.style/rules/linebreak-style
+   */
+  'style/linebreak-style'?: OxlintTypedRuleEntry<StyleLinebreakStyle>;
+  /**
+   * Require empty lines around comments
+   * @see https://eslint.style/rules/lines-around-comment
+   */
+  'style/lines-around-comment'?: OxlintTypedRuleEntry<StyleLinesAroundComment>;
+  /**
+   * Require or disallow an empty line between class members
+   * @see https://eslint.style/rules/lines-between-class-members
+   */
+  'style/lines-between-class-members'?: OxlintTypedRuleEntry<StyleLinesBetweenClassMembers>;
+  /**
+   * Enforce consistent spacing and line break styles inside brackets.
+   * @see https://eslint.style/rules/list-style
+   */
+  'style/list-style'?: OxlintTypedRuleEntry<StyleListStyle>;
+  /**
+   * Enforce a maximum line length
+   * @see https://eslint.style/rules/max-len
+   */
+  'style/max-len'?: OxlintTypedRuleEntry<StyleMaxLen>;
+  /**
+   * Enforce a maximum number of statements allowed per line
+   * @see https://eslint.style/rules/max-statements-per-line
+   */
+  'style/max-statements-per-line'?: OxlintTypedRuleEntry<StyleMaxStatementsPerLine>;
+  /**
+   * Require a specific member delimiter style for interfaces and type literals
+   * @see https://eslint.style/rules/member-delimiter-style
+   */
+  'style/member-delimiter-style'?: OxlintTypedRuleEntry<StyleMemberDelimiterStyle>;
+  /**
+   * Enforce a particular style for multiline comments
+   * @see https://eslint.style/rules/multiline-comment-style
+   */
+  'style/multiline-comment-style'?: OxlintTypedRuleEntry<StyleMultilineCommentStyle>;
+  /**
+   * Enforce newlines between operands of ternary expressions
+   * @see https://eslint.style/rules/multiline-ternary
+   */
+  'style/multiline-ternary'?: OxlintTypedRuleEntry<StyleMultilineTernary>;
+  /**
+   * Enforce or disallow parentheses when invoking a constructor with no arguments
+   * @see https://eslint.style/rules/new-parens
+   */
+  'style/new-parens'?: OxlintTypedRuleEntry<StyleNewParens>;
+  /**
+   * Require a newline after each call in a method chain
+   * @see https://eslint.style/rules/newline-per-chained-call
+   */
+  'style/newline-per-chained-call'?: OxlintTypedRuleEntry<StyleNewlinePerChainedCall>;
+  /**
+   * Disallow arrow functions where they could be confused with comparisons
+   * @see https://eslint.style/rules/no-confusing-arrow
+   */
+  'style/no-confusing-arrow'?: OxlintTypedRuleEntry<StyleNoConfusingArrow>;
+  /**
+   * Disallow unnecessary parentheses
+   * @see https://eslint.style/rules/no-extra-parens
+   */
+  'style/no-extra-parens'?: OxlintTypedRuleEntry<StyleNoExtraParens>;
+  /**
+   * Disallow unnecessary semicolons
+   * @see https://eslint.style/rules/no-extra-semi
+   */
+  'style/no-extra-semi'?: OxlintTypedRuleEntry<[]>;
+  /**
+   * Disallow leading or trailing decimal points in numeric literals
+   * @see https://eslint.style/rules/no-floating-decimal
+   */
+  'style/no-floating-decimal'?: OxlintTypedRuleEntry<[]>;
+  /**
+   * Disallow mixed binary operators
+   * @see https://eslint.style/rules/no-mixed-operators
+   */
+  'style/no-mixed-operators'?: OxlintTypedRuleEntry<StyleNoMixedOperators>;
+  /**
+   * Disallow mixed spaces and tabs for indentation
+   * @see https://eslint.style/rules/no-mixed-spaces-and-tabs
+   */
+  'style/no-mixed-spaces-and-tabs'?: OxlintTypedRuleEntry<StyleNoMixedSpacesAndTabs>;
+  /**
+   * Disallow multiple spaces
+   * @see https://eslint.style/rules/no-multi-spaces
+   */
+  'style/no-multi-spaces'?: OxlintTypedRuleEntry<StyleNoMultiSpaces>;
+  /**
+   * Disallow multiple empty lines
+   * @see https://eslint.style/rules/no-multiple-empty-lines
+   */
+  'style/no-multiple-empty-lines'?: OxlintTypedRuleEntry<StyleNoMultipleEmptyLines>;
+  /**
+   * Disallow all tabs
+   * @see https://eslint.style/rules/no-tabs
+   */
+  'style/no-tabs'?: OxlintTypedRuleEntry<StyleNoTabs>;
+  /**
+   * Disallow trailing whitespace at the end of lines
+   * @see https://eslint.style/rules/no-trailing-spaces
+   */
+  'style/no-trailing-spaces'?: OxlintTypedRuleEntry<StyleNoTrailingSpaces>;
+  /**
+   * Disallow whitespace before properties
+   * @see https://eslint.style/rules/no-whitespace-before-property
+   */
+  'style/no-whitespace-before-property'?: OxlintTypedRuleEntry<[]>;
+  /**
+   * Enforce the location of single-line statements
+   * @see https://eslint.style/rules/nonblock-statement-body-position
+   */
+  'style/nonblock-statement-body-position'?: OxlintTypedRuleEntry<StyleNonblockStatementBodyPosition>;
+  /**
+   * Enforce consistent line breaks after opening and before closing braces
+   * @deprecated
+   * @see https://eslint.style/rules/object-curly-newline
+   */
+  'style/object-curly-newline'?: OxlintTypedRuleEntry<StyleObjectCurlyNewline>;
+  /**
+   * Enforce consistent spacing inside braces
+   * @deprecated
+   * @see https://eslint.style/rules/object-curly-spacing
+   */
+  'style/object-curly-spacing'?: OxlintTypedRuleEntry<StyleObjectCurlySpacing>;
+  /**
+   * Enforce placing object properties on separate lines
+   * @deprecated
+   * @see https://eslint.style/rules/object-property-newline
+   */
+  'style/object-property-newline'?: OxlintTypedRuleEntry<StyleObjectPropertyNewline>;
+  /**
+   * Require or disallow newlines around variable declarations
+   * @see https://eslint.style/rules/one-var-declaration-per-line
+   */
+  'style/one-var-declaration-per-line'?: OxlintTypedRuleEntry<StyleOneVarDeclarationPerLine>;
+  /**
+   * Enforce consistent linebreak style for operators
+   * @see https://eslint.style/rules/operator-linebreak
+   */
+  'style/operator-linebreak'?: OxlintTypedRuleEntry<StyleOperatorLinebreak>;
+  /**
+   * Require or disallow padding within blocks
+   * @see https://eslint.style/rules/padded-blocks
+   */
+  'style/padded-blocks'?: OxlintTypedRuleEntry<StylePaddedBlocks>;
+  /**
+   * Require or disallow padding lines between statements
+   * @see https://eslint.style/rules/padding-line-between-statements
+   */
+  'style/padding-line-between-statements'?: OxlintTypedRuleEntry<StylePaddingLineBetweenStatements>;
+  /**
+   * Require quotes around object literal, type literal, interfaces and enums property names
+   * @see https://eslint.style/rules/quote-props
+   */
+  'style/quote-props'?: OxlintTypedRuleEntry<StyleQuoteProps>;
+  /**
+   * Enforce the consistent use of either backticks, double, or single quotes
+   * @see https://eslint.style/rules/quotes
+   */
+  'style/quotes'?: OxlintTypedRuleEntry<StyleQuotes>;
+  /**
+   * Enforce spacing between rest and spread operators and their expressions
+   * @see https://eslint.style/rules/rest-spread-spacing
+   */
+  'style/rest-spread-spacing'?: OxlintTypedRuleEntry<StyleRestSpreadSpacing>;
+  /**
+   * Require or disallow semicolons instead of ASI
+   * @see https://eslint.style/rules/semi
+   */
+  'style/semi'?: OxlintTypedRuleEntry<StyleSemi>;
+  /**
+   * Enforce consistent spacing before and after semicolons
+   * @see https://eslint.style/rules/semi-spacing
+   */
+  'style/semi-spacing'?: OxlintTypedRuleEntry<StyleSemiSpacing>;
+  /**
+   * Enforce location of semicolons
+   * @see https://eslint.style/rules/semi-style
+   */
+  'style/semi-style'?: OxlintTypedRuleEntry<StyleSemiStyle>;
+  /**
+   * Enforce consistent spacing before blocks
+   * @see https://eslint.style/rules/space-before-blocks
+   */
+  'style/space-before-blocks'?: OxlintTypedRuleEntry<StyleSpaceBeforeBlocks>;
+  /**
+   * Enforce consistent spacing before function parenthesis
+   * @see https://eslint.style/rules/space-before-function-paren
+   */
+  'style/space-before-function-paren'?: OxlintTypedRuleEntry<StyleSpaceBeforeFunctionParen>;
+  /**
+   * Enforce consistent spacing inside parentheses
+   * @see https://eslint.style/rules/space-in-parens
+   */
+  'style/space-in-parens'?: OxlintTypedRuleEntry<StyleSpaceInParens>;
+  /**
+   * Require spacing around infix operators
+   * @see https://eslint.style/rules/space-infix-ops
+   */
+  'style/space-infix-ops'?: OxlintTypedRuleEntry<StyleSpaceInfixOps>;
+  /**
+   * Enforce consistent spacing before or after unary operators
+   * @see https://eslint.style/rules/space-unary-ops
+   */
+  'style/space-unary-ops'?: OxlintTypedRuleEntry<StyleSpaceUnaryOps>;
+  /**
+   * Enforce consistent spacing after the `//` or `/*` in a comment
+   * @see https://eslint.style/rules/spaced-comment
+   */
+  'style/spaced-comment'?: OxlintTypedRuleEntry<StyleSpacedComment>;
+  /**
+   * Enforce spacing around colons of switch statements
+   * @see https://eslint.style/rules/switch-colon-spacing
+   */
+  'style/switch-colon-spacing'?: OxlintTypedRuleEntry<StyleSwitchColonSpacing>;
+  /**
+   * Require or disallow spacing around embedded expressions of template strings
+   * @see https://eslint.style/rules/template-curly-spacing
+   */
+  'style/template-curly-spacing'?: OxlintTypedRuleEntry<StyleTemplateCurlySpacing>;
+  /**
+   * Require or disallow spacing between template tags and their literals
+   * @see https://eslint.style/rules/template-tag-spacing
+   */
+  'style/template-tag-spacing'?: OxlintTypedRuleEntry<StyleTemplateTagSpacing>;
+  /**
+   * Require consistent spacing around type annotations
+   * @see https://eslint.style/rules/type-annotation-spacing
+   */
+  'style/type-annotation-spacing'?: OxlintTypedRuleEntry<StyleTypeAnnotationSpacing>;
+  /**
+   * Enforces consistent spacing inside TypeScript type generics
+   * @see https://eslint.style/rules/type-generic-spacing
+   */
+  'style/type-generic-spacing'?: OxlintTypedRuleEntry<StyleTypeGenericSpacing>;
+  /**
+   * Expect space before the type declaration in the named tuple
+   * @see https://eslint.style/rules/type-named-tuple-spacing
+   */
+  'style/type-named-tuple-spacing'?: OxlintTypedRuleEntry<[]>;
+  /**
+   * Require parentheses around immediate `function` invocations
+   * @see https://eslint.style/rules/wrap-iife
+   */
+  'style/wrap-iife'?: OxlintTypedRuleEntry<StyleWrapIife>;
+  /**
+   * Require parenthesis around regex literals
+   * @see https://eslint.style/rules/wrap-regex
+   */
+  'style/wrap-regex'?: OxlintTypedRuleEntry<[]>;
+  /**
+   * Require or disallow spacing around the `*` in `yield*` expressions
+   * @see https://eslint.style/rules/yield-star-spacing
+   */
+  'style/yield-star-spacing'?: OxlintTypedRuleEntry<StyleYieldStarSpacing>;
+  /**
    * Enforce promises from async event methods are handled
    * @see https://github.com/testing-library/eslint-plugin-testing-library/tree/main/docs/rules/await-async-events.md
    */
@@ -13574,6 +14062,1541 @@ type ReactRefreshOnlyExportComponents = [
     checkJS?: boolean;
     extraHOCs?: string[];
   },
+];
+type StyleArrayBracketNewline = [
+  | 'always'
+  | 'consistent'
+  | 'never'
+  | {
+      minItems?: number | null;
+      multiline?: boolean;
+    },
+];
+type StyleArrayBracketSpacing = [
+  'always' | 'never',
+  {
+    arraysInArrays?: boolean;
+    objectsInArrays?: boolean;
+    singleValue?: boolean;
+  },
+];
+type StyleArrayElementNewline = [
+  | {
+      ArrayExpression?: StyleArrayElementNewlineBasicConfig;
+      ArrayPattern?: StyleArrayElementNewlineBasicConfig;
+    }
+  | StyleArrayElementNewlineBasicConfig,
+];
+type StyleArrayElementNewlineBasicConfig =
+  | 'always'
+  | 'consistent'
+  | 'never'
+  | {
+      consistent?: boolean;
+      minItems?: number | null;
+      multiline?: boolean;
+    };
+type StyleArrowParens = [
+  'always' | 'as-needed',
+  {
+    requireForBlockBody?: boolean;
+  },
+];
+type StyleArrowSpacing = [
+  {
+    after?: boolean;
+    before?: boolean;
+  },
+];
+type StyleBlockSpacing = ['always' | 'never'];
+type StyleBraceStyle = [
+  '1tbs' | 'allman' | 'stroustrup',
+  {
+    allowSingleLine?: boolean;
+  },
+];
+type StyleCommaDangle = [
+  | {
+      arrays?: StyleCommaDangleValueWithIgnore;
+      dynamicImports?: StyleCommaDangleValueWithIgnore;
+      enums?: StyleCommaDangleValueWithIgnore;
+      exports?: StyleCommaDangleValueWithIgnore;
+      functions?: StyleCommaDangleValueWithIgnore;
+      generics?: StyleCommaDangleValueWithIgnore;
+      importAttributes?: StyleCommaDangleValueWithIgnore;
+      imports?: StyleCommaDangleValueWithIgnore;
+      objects?: StyleCommaDangleValueWithIgnore;
+      tuples?: StyleCommaDangleValueWithIgnore;
+    }
+  | StyleCommaDangleValue,
+];
+type StyleCommaDangleValue = 'always-multiline' | 'always' | 'never' | 'only-multiline';
+type StyleCommaDangleValueWithIgnore = 'always-multiline' | 'always' | 'ignore' | 'never' | 'only-multiline';
+type StyleCommaSpacing = [
+  {
+    after?: boolean;
+    before?: boolean;
+  },
+];
+type StyleCommaStyle = [
+  'first' | 'last',
+  {
+    exceptions?: {
+      [key: string]: boolean;
+    };
+  },
+];
+type StyleComputedPropertySpacing = [
+  'always' | 'never',
+  {
+    enforceForClassMembers?: boolean;
+  },
+];
+type StyleCurlyNewline = [
+  | 'always'
+  | 'never'
+  | {
+      ArrowFunctionExpression?:
+        | 'always'
+        | 'never'
+        | {
+            consistent?: boolean;
+            minElements?: number;
+            multiline?: boolean;
+          };
+      BlockStatement?:
+        | 'always'
+        | 'never'
+        | {
+            consistent?: boolean;
+            minElements?: number;
+            multiline?: boolean;
+          };
+      ClassBody?:
+        | 'always'
+        | 'never'
+        | {
+            consistent?: boolean;
+            minElements?: number;
+            multiline?: boolean;
+          };
+      consistent?: boolean;
+      DoWhileStatement?:
+        | 'always'
+        | 'never'
+        | {
+            consistent?: boolean;
+            minElements?: number;
+            multiline?: boolean;
+          };
+      ForInStatement?:
+        | 'always'
+        | 'never'
+        | {
+            consistent?: boolean;
+            minElements?: number;
+            multiline?: boolean;
+          };
+      ForOfStatement?:
+        | 'always'
+        | 'never'
+        | {
+            consistent?: boolean;
+            minElements?: number;
+            multiline?: boolean;
+          };
+      ForStatement?:
+        | 'always'
+        | 'never'
+        | {
+            consistent?: boolean;
+            minElements?: number;
+            multiline?: boolean;
+          };
+      FunctionDeclaration?:
+        | 'always'
+        | 'never'
+        | {
+            consistent?: boolean;
+            minElements?: number;
+            multiline?: boolean;
+          };
+      FunctionExpression?:
+        | 'always'
+        | 'never'
+        | {
+            consistent?: boolean;
+            minElements?: number;
+            multiline?: boolean;
+          };
+      IfStatementAlternative?:
+        | 'always'
+        | 'never'
+        | {
+            consistent?: boolean;
+            minElements?: number;
+            multiline?: boolean;
+          };
+      IfStatementConsequent?:
+        | 'always'
+        | 'never'
+        | {
+            consistent?: boolean;
+            minElements?: number;
+            multiline?: boolean;
+          };
+      minElements?: number;
+      multiline?: boolean;
+      Property?:
+        | 'always'
+        | 'never'
+        | {
+            consistent?: boolean;
+            minElements?: number;
+            multiline?: boolean;
+          };
+      StaticBlock?:
+        | 'always'
+        | 'never'
+        | {
+            consistent?: boolean;
+            minElements?: number;
+            multiline?: boolean;
+          };
+      SwitchCase?:
+        | 'always'
+        | 'never'
+        | {
+            consistent?: boolean;
+            minElements?: number;
+            multiline?: boolean;
+          };
+      SwitchStatement?:
+        | 'always'
+        | 'never'
+        | {
+            consistent?: boolean;
+            minElements?: number;
+            multiline?: boolean;
+          };
+      TryStatementBlock?:
+        | 'always'
+        | 'never'
+        | {
+            consistent?: boolean;
+            minElements?: number;
+            multiline?: boolean;
+          };
+      TryStatementFinalizer?:
+        | 'always'
+        | 'never'
+        | {
+            consistent?: boolean;
+            minElements?: number;
+            multiline?: boolean;
+          };
+      TryStatementHandler?:
+        | 'always'
+        | 'never'
+        | {
+            consistent?: boolean;
+            minElements?: number;
+            multiline?: boolean;
+          };
+      TSModuleBlock?:
+        | 'always'
+        | 'never'
+        | {
+            consistent?: boolean;
+            minElements?: number;
+            multiline?: boolean;
+          };
+      WhileStatement?:
+        | 'always'
+        | 'never'
+        | {
+            consistent?: boolean;
+            minElements?: number;
+            multiline?: boolean;
+          };
+      WithStatement?:
+        | 'always'
+        | 'never'
+        | {
+            consistent?: boolean;
+            minElements?: number;
+            multiline?: boolean;
+          };
+    },
+];
+type StyleDotLocation = ['object' | 'property'];
+type StyleEolLast = ['always' | 'never'];
+type StyleFunctionCallArgumentNewline = ['always' | 'consistent' | 'never'];
+type StyleFunctionCallSpacing =
+  | [
+      'always',
+      {
+        allowNewlines?: boolean;
+        optionalChain?: {
+          after?: boolean;
+          before?: boolean;
+        };
+      },
+    ]
+  | ['never'];
+type StyleFunctionParenNewline = [
+  | 'always'
+  | 'consistent'
+  | 'multiline-arguments'
+  | 'multiline'
+  | 'never'
+  | {
+      minItems?: number;
+    },
+];
+type StyleGeneratorStarSpacing = [
+  | 'after'
+  | 'before'
+  | 'both'
+  | 'neither'
+  | {
+      after?: boolean;
+      anonymous?:
+        | 'after'
+        | 'before'
+        | 'both'
+        | 'neither'
+        | {
+            after?: boolean;
+            before?: boolean;
+          };
+      before?: boolean;
+      method?:
+        | 'after'
+        | 'before'
+        | 'both'
+        | 'neither'
+        | {
+            after?: boolean;
+            before?: boolean;
+          };
+      named?:
+        | 'after'
+        | 'before'
+        | 'both'
+        | 'neither'
+        | {
+            after?: boolean;
+            before?: boolean;
+          };
+      shorthand?:
+        | 'after'
+        | 'before'
+        | 'both'
+        | 'neither'
+        | {
+            after?: boolean;
+            before?: boolean;
+          };
+    },
+];
+type StyleImplicitArrowLinebreak = ['below' | 'beside'];
+type StyleIndent = [
+  'tab' | number,
+  {
+    ArrayExpression?: 'first' | 'off' | number;
+    assignmentOperator?: 'off' | number;
+    CallExpression?: {
+      arguments?: 'first' | 'off' | number;
+    };
+    flatTernaryExpressions?: boolean;
+    FunctionDeclaration?: {
+      body?: number;
+      parameters?: 'first' | 'off' | number;
+      returnType?: number;
+    };
+    FunctionExpression?: {
+      body?: number;
+      parameters?: 'first' | 'off' | number;
+      returnType?: number;
+    };
+    ignoreComments?: boolean;
+    ignoredNodes?: string[];
+    ImportDeclaration?: 'first' | 'off' | number;
+    jsx?: 'half' | number;
+    MemberExpression?: 'off' | number;
+    ObjectExpression?: 'first' | 'off' | number;
+    offsetTernaryExpressions?:
+      | {
+          AwaitExpression?: boolean;
+          CallExpression?: boolean;
+          NewExpression?: boolean;
+        }
+      | boolean;
+    outerIIFEBody?: 'off' | number;
+    StaticBlock?: {
+      body?: number;
+    };
+    SwitchCase?: number;
+    tabLength?: number;
+    VariableDeclarator?:
+      | 'first'
+      | 'off'
+      | number
+      | {
+          const?: 'first' | 'off' | number;
+          let?: 'first' | 'off' | number;
+          using?: 'first' | 'off' | number;
+          var?: 'first' | 'off' | number;
+        };
+  },
+];
+type StyleIndentBinaryOps = ['tab' | number];
+type StyleJsxClosingBracketLocation = [
+  | 'after-props'
+  | 'line-aligned'
+  | 'props-aligned'
+  | 'tag-aligned'
+  | {
+      location?: 'after-props' | 'line-aligned' | 'props-aligned' | 'tag-aligned';
+    }
+  | {
+      nonEmpty?: 'after-props' | 'line-aligned' | 'props-aligned' | 'tag-aligned' | false;
+      selfClosing?: 'after-props' | 'line-aligned' | 'props-aligned' | 'tag-aligned' | false;
+    },
+];
+type StyleJsxClosingTagLocation = ['line-aligned' | 'tag-aligned'];
+type StyleJsxCurlyBracePresence = [
+  | 'always'
+  | 'ignore'
+  | 'never'
+  | {
+      children?: 'always' | 'ignore' | 'never';
+      propElementValues?: 'always' | 'ignore' | 'never';
+      props?: 'always' | 'ignore' | 'never';
+    },
+];
+type StyleJsxCurlyNewline = [
+  | 'consistent'
+  | 'never'
+  | {
+      multiline?: 'consistent' | 'forbid' | 'require';
+      singleline?: 'consistent' | 'forbid' | 'require';
+    },
+];
+type StyleJsxCurlySpacing = [
+  (
+    | 'always'
+    | 'never'
+    | {
+        allowMultiline?: boolean;
+        attributes?:
+          | {
+              allowMultiline?: boolean;
+              spacing?: {
+                objectLiterals?: 'always' | 'never';
+              };
+              when?: 'always' | 'never';
+            }
+          | boolean;
+        children?:
+          | {
+              allowMultiline?: boolean;
+              spacing?: {
+                objectLiterals?: 'always' | 'never';
+              };
+              when?: 'always' | 'never';
+            }
+          | boolean;
+        spacing?: {
+          objectLiterals?: 'always' | 'never';
+        };
+        when?: 'always' | 'never';
+      }
+  ),
+  {
+    allowMultiline?: boolean;
+    spacing?: {
+      objectLiterals?: 'always' | 'never';
+    };
+  },
+];
+type StyleJsxEqualsSpacing = ['always' | 'never'];
+type StyleJsxFirstPropNewLine = ['always' | 'multiline-multiprop' | 'multiline' | 'multiprop' | 'never'];
+type StyleJsxFunctionCallNewline = ['always' | 'multiline'];
+type StyleJsxIndentProps = [
+  | 'first'
+  | 'tab'
+  | {
+      ignoreTernaryOperator?: boolean;
+      indentMode?: 'first' | 'tab' | number;
+    }
+  | number,
+];
+type StyleJsxMaxPropsPerLine = [
+  | {
+      maximum?: {
+        multi?: number;
+        single?: number;
+      };
+    }
+  | {
+      maximum?: number;
+      when?: 'always' | 'multiline';
+    },
+];
+type StyleJsxNewline = [
+  {
+    allowMultilines?: boolean;
+    prevent?: boolean;
+  },
+];
+type StyleJsxOneExpressionPerLine = [
+  {
+    allow?: 'literal' | 'non-jsx' | 'none' | 'single-child' | 'single-line';
+  },
+];
+type StyleJsxPascalCase = [
+  {
+    allowAllCaps?: boolean;
+    allowLeadingUnderscore?: boolean;
+    allowNamespace?: boolean;
+    ignore?: string[];
+  },
+];
+type StyleExpJsxPropsStyle = [
+  {
+    multiLine?: {
+      maxItemsPerLine?: number;
+      minItems?: number;
+    };
+    singleLine?: {
+      maxItems?: number;
+    };
+  },
+];
+type StyleJsxQuotes = ['prefer-double' | 'prefer-single'];
+type StyleJsxSelfClosingComp = [
+  {
+    component?: boolean;
+    html?: boolean;
+  },
+];
+type StyleJsxTagSpacing = [
+  {
+    afterOpening?: 'allow-multiline' | 'allow' | 'always' | 'never';
+    beforeClosing?: 'allow' | 'always' | 'never' | 'proportional-always';
+    beforeSelfClosing?: 'allow' | 'always' | 'never' | 'proportional-always';
+    closingSlash?: 'allow' | 'always' | 'never';
+  },
+];
+type StyleJsxWrapMultilines = [
+  {
+    arrow?: 'ignore' | 'parens-new-line' | 'parens' | false | true;
+    assignment?: 'ignore' | 'parens-new-line' | 'parens' | false | true;
+    condition?: 'ignore' | 'parens-new-line' | 'parens' | false | true;
+    declaration?: 'ignore' | 'parens-new-line' | 'parens' | false | true;
+    logical?: 'ignore' | 'parens-new-line' | 'parens' | false | true;
+    prop?: 'ignore' | 'parens-new-line' | 'parens' | false | true;
+    propertyValue?: 'ignore' | 'parens-new-line' | 'parens' | false | true;
+    return?: 'ignore' | 'parens-new-line' | 'parens' | false | true;
+  },
+];
+type StyleKeySpacing = [
+  | {
+      afterColon?: boolean;
+      align?:
+        | 'colon'
+        | 'value'
+        | {
+            afterColon?: boolean;
+            beforeColon?: boolean;
+            mode?: 'minimum' | 'strict';
+            on?: 'colon' | 'value';
+          };
+      beforeColon?: boolean;
+      ignoredNodes?: ('ClassBody' | 'ExportAllDeclaration' | 'ExportNamedDeclaration' | 'ImportDeclaration' | 'ObjectExpression' | 'ObjectPattern' | 'TSInterfaceBody' | 'TSTypeLiteral')[];
+      mode?: 'minimum' | 'strict';
+    }
+  | {
+      align?: {
+        afterColon?: boolean;
+        beforeColon?: boolean;
+        mode?: 'minimum' | 'strict';
+        on?: 'colon' | 'value';
+      };
+      multiLine?: {
+        afterColon?: boolean;
+        beforeColon?: boolean;
+        mode?: 'minimum' | 'strict';
+      };
+      singleLine?: {
+        afterColon?: boolean;
+        beforeColon?: boolean;
+        mode?: 'minimum' | 'strict';
+      };
+    }
+  | {
+      multiLine?: {
+        afterColon?: boolean;
+        align?:
+          | 'colon'
+          | 'value'
+          | {
+              afterColon?: boolean;
+              beforeColon?: boolean;
+              mode?: 'minimum' | 'strict';
+              on?: 'colon' | 'value';
+            };
+        beforeColon?: boolean;
+        mode?: 'minimum' | 'strict';
+      };
+      singleLine?: {
+        afterColon?: boolean;
+        beforeColon?: boolean;
+        mode?: 'minimum' | 'strict';
+      };
+    },
+];
+type StyleKeywordSpacing = [
+  {
+    after?: boolean;
+    before?: boolean;
+    overrides?: {
+      abstract?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      accessor?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      arguments?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      as?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      async?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      await?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      boolean?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      break?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      byte?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      case?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      catch?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      char?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      class?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      const?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      continue?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      debugger?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      default?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      delete?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      do?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      double?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      else?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      enum?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      eval?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      export?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      extends?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      false?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      final?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      finally?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      float?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      for?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      from?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      function?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      get?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      goto?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      if?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      implements?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      import?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      in?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      instanceof?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      int?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      interface?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      let?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      long?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      native?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      new?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      null?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      of?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      package?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      private?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      protected?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      public?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      return?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      satisfies?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      set?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      short?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      static?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      super?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      switch?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      synchronized?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      this?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      throw?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      throws?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      transient?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      true?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      try?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      type?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      typeof?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      using?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      var?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      void?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      volatile?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      while?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      with?: {
+        after?: boolean;
+        before?: boolean;
+      };
+      yield?: {
+        after?: boolean;
+        before?: boolean;
+      };
+    };
+  },
+];
+type StyleLineCommentPosition = [
+  | 'above'
+  | 'beside'
+  | {
+      applyDefaultIgnorePatterns?: boolean;
+      ignorePattern?: string;
+      position?: 'above' | 'beside';
+    },
+];
+type StyleLinebreakStyle = ['unix' | 'windows'];
+type StyleLinesAroundComment = [
+  {
+    afterBlockComment?: boolean;
+    afterHashbangComment?: boolean;
+    afterLineComment?: boolean;
+    allowArrayEnd?: boolean;
+    allowArrayStart?: boolean;
+    allowBlockEnd?: boolean;
+    allowBlockStart?: boolean;
+    allowClassEnd?: boolean;
+    allowClassStart?: boolean;
+    allowEnumEnd?: boolean;
+    allowEnumStart?: boolean;
+    allowInterfaceEnd?: boolean;
+    allowInterfaceStart?: boolean;
+    allowModuleEnd?: boolean;
+    allowModuleStart?: boolean;
+    allowObjectEnd?: boolean;
+    allowObjectStart?: boolean;
+    allowTypeEnd?: boolean;
+    allowTypeStart?: boolean;
+    applyDefaultIgnorePatterns?: boolean;
+    beforeBlockComment?: boolean;
+    beforeLineComment?: boolean;
+    ignorePattern?: string;
+  },
+];
+type StyleLinesBetweenClassMembers = [
+  (
+    | 'always'
+    | 'never'
+    | {
+        enforce: {
+          blankLine: 'always' | 'never';
+          next: '*' | 'field' | 'method';
+          prev: '*' | 'field' | 'method';
+        }[];
+      }
+  ),
+  {
+    exceptAfterOverload?: boolean;
+    exceptAfterSingleLine?: boolean;
+  },
+];
+type StyleListStyle = [
+  {
+    empty?: 'always' | 'ignore' | 'never';
+    multiLine?: StyleListStyleMultiLineConfig;
+    overrides?: {
+      '()'?: StyleListStyleOverrideConfig;
+      '[]'?: StyleListStyleOverrideConfig;
+      '{}'?: StyleListStyleOverrideConfig;
+      '<>'?: StyleListStyleOverrideConfig;
+      ArrayExpression?: StyleListStyleOverrideConfig;
+      ArrayPattern?: StyleListStyleOverrideConfig;
+      ArrowFunctionExpression?: StyleListStyleOverrideConfig;
+      CallExpression?: StyleListStyleOverrideConfig;
+      ExportNamedDeclaration?: StyleListStyleOverrideConfig;
+      FunctionDeclaration?: StyleListStyleOverrideConfig;
+      FunctionExpression?: StyleListStyleOverrideConfig;
+      IfStatement?: StyleListStyleOverrideConfig;
+      ImportAttributes?: StyleListStyleOverrideConfig;
+      ImportDeclaration?: StyleListStyleOverrideConfig;
+      JSONArrayExpression?: StyleListStyleOverrideConfig;
+      JSONObjectExpression?: StyleListStyleOverrideConfig;
+      NewExpression?: StyleListStyleOverrideConfig;
+      ObjectExpression?: StyleListStyleOverrideConfig;
+      ObjectPattern?: StyleListStyleOverrideConfig;
+      TSDeclareFunction?: StyleListStyleOverrideConfig;
+      TSEnumBody?: StyleListStyleOverrideConfig;
+      TSFunctionType?: StyleListStyleOverrideConfig;
+      TSInterfaceBody?: StyleListStyleOverrideConfig;
+      TSTupleType?: StyleListStyleOverrideConfig;
+      TSTypeLiteral?: StyleListStyleOverrideConfig;
+      TSTypeParameterDeclaration?: StyleListStyleOverrideConfig;
+      TSTypeParameterInstantiation?: StyleListStyleOverrideConfig;
+    };
+    singleLine?: StyleListStyleSingleLineConfig;
+  },
+];
+type StyleListStyleMultiLineConfig = {
+  minItems?: number;
+};
+type StyleListStyleSingleLineConfig = {
+  maxItems?: number;
+  spacing?: 'always' | 'never';
+};
+type StyleListStyleBaseConfig = {
+  empty?: 'always' | 'ignore' | 'never';
+  multiLine?: StyleListStyleMultiLineConfig;
+  singleLine?: StyleListStyleSingleLineConfig;
+};
+type StyleListStyleOverrideConfig = 'off' | StyleListStyleBaseConfig;
+type StyleMaxLen = [
+  (
+    | {
+        code?: number;
+        comments?: number;
+        ignoreComments?: boolean;
+        ignorePattern?: string;
+        ignoreRegExpLiterals?: boolean;
+        ignoreStrings?: boolean;
+        ignoreTemplateLiterals?: boolean;
+        ignoreTrailingComments?: boolean;
+        ignoreUrls?: boolean;
+        tabWidth?: number;
+      }
+    | number
+  ),
+  (
+    | {
+        code?: number;
+        comments?: number;
+        ignoreComments?: boolean;
+        ignorePattern?: string;
+        ignoreRegExpLiterals?: boolean;
+        ignoreStrings?: boolean;
+        ignoreTemplateLiterals?: boolean;
+        ignoreTrailingComments?: boolean;
+        ignoreUrls?: boolean;
+        tabWidth?: number;
+      }
+    | number
+  ),
+  {
+    code?: number;
+    comments?: number;
+    ignoreComments?: boolean;
+    ignorePattern?: string;
+    ignoreRegExpLiterals?: boolean;
+    ignoreStrings?: boolean;
+    ignoreTemplateLiterals?: boolean;
+    ignoreTrailingComments?: boolean;
+    ignoreUrls?: boolean;
+    tabWidth?: number;
+  },
+];
+type StyleMaxStatementsPerLine = [
+  {
+    ignoredNodes?: (
+      | 'BreakStatement'
+      | 'ClassDeclaration'
+      | 'ContinueStatement'
+      | 'DebuggerStatement'
+      | 'DoWhileStatement'
+      | 'ExportAllDeclaration'
+      | 'ExportDefaultDeclaration'
+      | 'ExportNamedDeclaration'
+      | 'ExpressionStatement'
+      | 'ForInStatement'
+      | 'ForOfStatement'
+      | 'ForStatement'
+      | 'FunctionDeclaration'
+      | 'IfStatement'
+      | 'ImportDeclaration'
+      | 'LabeledStatement'
+      | 'ReturnStatement'
+      | 'SwitchStatement'
+      | 'ThrowStatement'
+      | 'TryStatement'
+      | 'VariableDeclaration'
+      | 'WhileStatement'
+      | 'WithStatement'
+    )[];
+    max?: number;
+  },
+];
+type StyleMemberDelimiterStyle = [
+  {
+    multiline?: {
+      delimiter?: StyleMemberDelimiterStyleMultiLineOption;
+      requireLast?: boolean;
+    };
+    multilineDetection?: 'brackets' | 'last-member';
+    overrides?: {
+      interface?: StyleMemberDelimiterStyleDelimiterConfig;
+      typeLiteral?: StyleMemberDelimiterStyleDelimiterConfig;
+    };
+    singleline?: {
+      delimiter?: StyleMemberDelimiterStyleSingleLineOption;
+      requireLast?: boolean;
+    };
+  },
+];
+type StyleMemberDelimiterStyleMultiLineOption = 'comma' | 'none' | 'semi';
+type StyleMemberDelimiterStyleSingleLineOption = 'comma' | 'semi';
+type StyleMemberDelimiterStyleDelimiterConfig = {
+  multiline?: {
+    delimiter?: StyleMemberDelimiterStyleMultiLineOption;
+    requireLast?: boolean;
+  };
+  singleline?: {
+    delimiter?: StyleMemberDelimiterStyleSingleLineOption;
+    requireLast?: boolean;
+  };
+};
+type StyleMultilineCommentStyle =
+  | ['bare-block' | 'starred-block']
+  | [
+      'separate-lines',
+      {
+        checkExclamation?: boolean;
+        checkJSDoc?: boolean;
+      },
+    ];
+type StyleMultilineTernary = [
+  'always-multiline' | 'always' | 'never',
+  {
+    ignoreJSX?: boolean;
+  },
+];
+type StyleNewParens = ['always' | 'never'];
+type StyleNewlinePerChainedCall = [
+  {
+    ignoreChainWithDepth?: number;
+  },
+];
+type StyleNoConfusingArrow = [
+  {
+    allowParens?: boolean;
+    onlyOneSimpleParam?: boolean;
+  },
+];
+type StyleNoExtraParens =
+  | [
+      'all',
+      {
+        allowNodesInSpreadElement?: {
+          AwaitExpression?: boolean;
+          ConditionalExpression?: boolean;
+          LogicalExpression?: boolean;
+        };
+        allowParensAfterCommentPattern?: string;
+        conditionalAssign?: boolean;
+        enforceForArrowConditionals?: boolean;
+        enforceForFunctionPrototypeMethods?: boolean;
+        enforceForNewInMemberExpressions?: boolean;
+        enforceForSequenceExpressions?: boolean;
+        ignoredNodes?: string[];
+        ignoreJSX?: 'all' | 'multi-line' | 'none' | 'single-line';
+        nestedBinaryExpressions?: boolean;
+        nestedConditionalExpressions?: boolean;
+        returnAssign?: boolean;
+        ternaryOperandBinaryExpressions?: boolean;
+      },
+    ]
+  | ['functions'];
+type StyleNoMixedOperators = [
+  {
+    allowSamePrecedence?: boolean;
+    groups?: ('-' | '!=' | '!==' | '?:' | '??' | '*' | '**' | '/' | '&' | '&&' | '%' | '^' | '+' | '<' | '<<' | '<=' | '==' | '===' | '>' | '>=' | '>>' | '>>>' | '|' | '||' | '~' | 'in' | 'instanceof')[][];
+  },
+];
+type StyleNoMixedSpacesAndTabs = ['smart-tabs'];
+type StyleNoMultiSpaces = [
+  {
+    exceptions?: {
+      [key: string]: boolean;
+    };
+    ignoreEOLComments?: boolean;
+    includeTabs?: boolean;
+  },
+];
+type StyleNoMultipleEmptyLines = [
+  {
+    max: number;
+    maxBOF?: number;
+    maxEOF?: number;
+  },
+];
+type StyleNoTabs = [
+  {
+    allowIndentationTabs?: boolean;
+  },
+];
+type StyleNoTrailingSpaces = [
+  {
+    ignoreComments?: boolean;
+    skipBlankLines?: boolean;
+  },
+];
+type StyleNonblockStatementBodyPosition = [
+  'any' | 'below' | 'beside',
+  {
+    overrides?: {
+      do?: 'any' | 'below' | 'beside';
+      else?: 'any' | 'below' | 'beside';
+      for?: 'any' | 'below' | 'beside';
+      if?: 'any' | 'below' | 'beside';
+      while?: 'any' | 'below' | 'beside';
+    };
+  },
+];
+type StyleObjectCurlyNewline = [
+  | 'always'
+  | 'never'
+  | {
+      consistent?: boolean;
+      minProperties?: number;
+      multiline?: boolean;
+    }
+  | {
+      ExportDeclaration?:
+        | 'always'
+        | 'never'
+        | {
+            consistent?: boolean;
+            minProperties?: number;
+            multiline?: boolean;
+          };
+      ImportDeclaration?:
+        | 'always'
+        | 'never'
+        | {
+            consistent?: boolean;
+            minProperties?: number;
+            multiline?: boolean;
+          };
+      ObjectExpression?:
+        | 'always'
+        | 'never'
+        | {
+            consistent?: boolean;
+            minProperties?: number;
+            multiline?: boolean;
+          };
+      ObjectPattern?:
+        | 'always'
+        | 'never'
+        | {
+            consistent?: boolean;
+            minProperties?: number;
+            multiline?: boolean;
+          };
+      TSEnumBody?:
+        | 'always'
+        | 'never'
+        | {
+            consistent?: boolean;
+            minProperties?: number;
+            multiline?: boolean;
+          };
+      TSInterfaceBody?:
+        | 'always'
+        | 'never'
+        | {
+            consistent?: boolean;
+            minProperties?: number;
+            multiline?: boolean;
+          };
+      TSTypeLiteral?:
+        | 'always'
+        | 'never'
+        | {
+            consistent?: boolean;
+            minProperties?: number;
+            multiline?: boolean;
+          };
+    },
+];
+type StyleObjectCurlySpacing = [
+  'always' | 'never',
+  {
+    arraysInObjects?: boolean;
+    emptyObjects?: 'always' | 'ignore' | 'never';
+    objectsInObjects?: boolean;
+    overrides?: {
+      ExportAllDeclaration?: 'always' | 'never';
+      ExportNamedDeclaration?: 'always' | 'never';
+      ImportAttributes?: 'always' | 'never';
+      ImportDeclaration?: 'always' | 'never';
+      ObjectExpression?: 'always' | 'never';
+      ObjectPattern?: 'always' | 'never';
+      TSEnumBody?: 'always' | 'never';
+      TSInterfaceBody?: 'always' | 'never';
+      TSMappedType?: 'always' | 'never';
+      TSTypeLiteral?: 'always' | 'never';
+    };
+  },
+];
+type StyleObjectPropertyNewline = [
+  {
+    allowAllPropertiesOnSameLine?: boolean;
+  },
+];
+type StyleOneVarDeclarationPerLine = ['always' | 'initializations'];
+type StyleOperatorLinebreak = [
+  'after' | 'before' | 'none' | null,
+  {
+    overrides?: {
+      [key: string]: 'after' | 'before' | 'ignore' | 'none';
+    };
+  },
+];
+type StylePaddedBlocks = [
+  (
+    | 'always'
+    | 'end'
+    | 'never'
+    | 'start'
+    | {
+        blocks?: 'always' | 'end' | 'never' | 'start';
+        classes?: 'always' | 'end' | 'never' | 'start';
+        switches?: 'always' | 'end' | 'never' | 'start';
+      }
+  ),
+  {
+    allowSingleLineBlocks?: boolean;
+  },
+];
+type StylePaddingLineBetweenStatements = {
+  blankLine: StylePaddingLineBetweenStatementsPaddingType;
+  next: StylePaddingLineBetweenStatementsStatementOption;
+  prev: StylePaddingLineBetweenStatementsStatementOption;
+}[];
+type StylePaddingLineBetweenStatementsPaddingType = 'always' | 'any' | 'never';
+type StylePaddingLineBetweenStatementsStatementType =
+  | '*'
+  | 'block-like'
+  | 'block'
+  | 'break'
+  | 'case'
+  | 'cjs-export'
+  | 'cjs-import'
+  | 'class'
+  | 'const'
+  | 'continue'
+  | 'debugger'
+  | 'default'
+  | 'directive'
+  | 'do'
+  | 'empty'
+  | 'enum'
+  | 'export'
+  | 'exports'
+  | 'expression'
+  | 'for'
+  | 'function-overload'
+  | 'function'
+  | 'if'
+  | 'iife'
+  | 'import'
+  | 'interface'
+  | 'let'
+  | 'multiline-block-like'
+  | 'multiline-const'
+  | 'multiline-export'
+  | 'multiline-expression'
+  | 'multiline-let'
+  | 'multiline-return'
+  | 'multiline-type'
+  | 'multiline-using'
+  | 'multiline-var'
+  | 'require'
+  | 'return'
+  | 'singleline-block-like'
+  | 'singleline-const'
+  | 'singleline-export'
+  | 'singleline-expression'
+  | 'singleline-let'
+  | 'singleline-return'
+  | 'singleline-type'
+  | 'singleline-using'
+  | 'singleline-var'
+  | 'switch'
+  | 'throw'
+  | 'try'
+  | 'ts-method'
+  | 'type'
+  | 'using'
+  | 'var'
+  | 'while'
+  | 'with';
+type StylePaddingLineBetweenStatementsSelectorOption = {
+  lineMode?: 'any' | 'multiline' | 'singleline';
+  selector: string;
+};
+type StylePaddingLineBetweenStatementsStatementMatcher = StylePaddingLineBetweenStatementsSelectorOption | StylePaddingLineBetweenStatementsStatementType;
+type StylePaddingLineBetweenStatementsStatementOption = StylePaddingLineBetweenStatementsStatementMatcher | StylePaddingLineBetweenStatementsStatementMatcher[];
+type StyleQuoteProps =
+  | [
+      'always' | 'as-needed' | 'consistent-as-needed' | 'consistent',
+      {
+        keywords?: boolean;
+        numbers?: boolean;
+        unnecessary?: boolean;
+      },
+    ]
+  | ['always' | 'as-needed' | 'consistent-as-needed' | 'consistent'];
+type StyleQuotes = [
+  'backtick' | 'double' | 'single',
+  {
+    allowTemplateLiterals?: 'always' | 'avoidEscape' | 'never';
+    avoidEscape?: boolean;
+    ignoreStringLiterals?: boolean;
+  },
+];
+type StyleRestSpreadSpacing = ['always' | 'never'];
+type StyleSemi =
+  | [
+      'always',
+      {
+        omitLastInOneLineBlock?: boolean;
+        omitLastInOneLineClassBody?: boolean;
+      },
+    ]
+  | [
+      'never',
+      {
+        beforeStatementContinuationChars?: 'always' | 'any' | 'never';
+      },
+    ];
+type StyleSemiSpacing = [
+  {
+    after?: boolean;
+    before?: boolean;
+  },
+];
+type StyleSemiStyle = ['first' | 'last'];
+type StyleSpaceBeforeBlocks = [
+  | 'always'
+  | 'never'
+  | {
+      classes?: 'always' | 'never' | 'off';
+      functions?: 'always' | 'never' | 'off';
+      keywords?: 'always' | 'never' | 'off';
+      modules?: 'always' | 'never' | 'off';
+    },
+];
+type StyleSpaceBeforeFunctionParen = [
+  | 'always'
+  | 'never'
+  | {
+      anonymous?: 'always' | 'ignore' | 'never';
+      asyncArrow?: 'always' | 'ignore' | 'never';
+      catch?: 'always' | 'ignore' | 'never';
+      named?: 'always' | 'ignore' | 'never';
+    },
+];
+type StyleSpaceInParens = [
+  'always' | 'never',
+  {
+    exceptions?: ('()' | '[]' | '{}' | 'empty')[];
+  },
+];
+type StyleSpaceInfixOps = [
+  {
+    ignoreOperators?: string[];
+    ignoreTypes?: boolean;
+    int32Hint?: boolean;
+  },
+];
+type StyleSpaceUnaryOps = [
+  {
+    nonwords?: boolean;
+    overrides?: {
+      [key: string]: boolean;
+    };
+    words?: boolean;
+  },
+];
+type StyleSpacedComment = [
+  'always' | 'never',
+  {
+    block?: {
+      balanced?: boolean;
+      exceptions?: string[];
+      markers?: string[];
+    };
+    exceptions?: string[];
+    line?: {
+      exceptions?: string[];
+      markers?: string[];
+    };
+    markers?: string[];
+  },
+];
+type StyleSwitchColonSpacing = [
+  {
+    after?: boolean;
+    before?: boolean;
+  },
+];
+type StyleTemplateCurlySpacing = ['always' | 'never'];
+type StyleTemplateTagSpacing = ['always' | 'never'];
+type StyleTypeAnnotationSpacing = [
+  {
+    after?: boolean;
+    before?: boolean;
+    overrides?: {
+      colon?: StyleTypeAnnotationSpacingSpacingConfig;
+      parameter?: StyleTypeAnnotationSpacingSpacingConfigWithIgnore;
+      property?: StyleTypeAnnotationSpacingSpacingConfigWithIgnore;
+      questionMark?: StyleTypeAnnotationSpacingSpacingConfigWithIgnore;
+      returnType?: StyleTypeAnnotationSpacingSpacingConfigWithIgnore;
+      variable?: StyleTypeAnnotationSpacingSpacingConfigWithIgnore;
+    };
+  },
+];
+type StyleTypeAnnotationSpacingSpacingConfig = {
+  after?: boolean;
+  before?: boolean;
+};
+type StyleTypeAnnotationSpacingSpacingConfigWithIgnore = 'ignore' | StyleTypeAnnotationSpacingSpacingConfig;
+type StyleTypeGenericSpacing = [
+  {
+    after?: boolean;
+    before?: boolean;
+  },
+];
+type StyleWrapIife = [
+  'any' | 'inside' | 'outside',
+  {
+    functionPrototypeMethods?: boolean;
+  },
+];
+type StyleYieldStarSpacing = [
+  | 'after'
+  | 'before'
+  | 'both'
+  | 'neither'
+  | {
+      after?: boolean;
+      before?: boolean;
+    },
 ];
 type TestingLibraryAwaitAsyncEvents = [
   {

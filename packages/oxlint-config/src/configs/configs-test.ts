@@ -29,6 +29,7 @@ describe('oxlintConfig end-to-end', () => {
         config.others(),
         config.perfectionist(),
         config.react(),
+        config.stylistic(),
         config.testing(),
         config.custom(),
         config.overrides(),

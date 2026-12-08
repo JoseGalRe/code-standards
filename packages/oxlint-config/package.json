@@ -80,6 +80,10 @@
       "types": "./dist/configs/sonar.d.ts",
       "default": "./dist/configs/sonar.js"
     },
+    "./stylistic": {
+      "types": "./dist/configs/stylistic.d.ts",
+      "default": "./dist/configs/stylistic.js"
+    },
     "./testing": {
       "types": "./dist/configs/testing.d.ts",
       "default": "./dist/configs/testing.js"
@@ -123,6 +127,7 @@
   },
   "peerDependencies": {
     "@e18e/eslint-plugin": "catalog:peers",
+    "@stylistic/eslint-plugin": "catalog:peers",
     "eslint-plugin-de-morgan": "catalog:peers",
     "eslint-plugin-perfectionist": "catalog:peers",
     "eslint-plugin-react-doctor": "catalog:peers",
@@ -138,6 +143,9 @@
   },
   "peerDependenciesMeta": {
     "@e18e/eslint-plugin": {
+      "optional": true
+    },
+    "@stylistic/eslint-plugin": {
       "optional": true
     },
     "eslint-plugin-de-morgan": {
@@ -181,6 +189,7 @@
     "@e18e/eslint-plugin": "catalog:",
     "@josegalre/code-standards-rules": "workspace:*",
     "@josegalre/code-standards-utils": "workspace:*",
+    "@stylistic/eslint-plugin": "catalog:",
     "@types/node": "catalog:",
     "@typescript-eslint/utils": "catalog:",
     "@vitest/coverage-v8": "catalog:",

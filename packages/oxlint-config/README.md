@@ -130,6 +130,7 @@ With standalone Oxlint, pass the same `config.oxlintConfig(...)` call to `define
 | `/regexp`                                                                         | `jsPlugins`                          | `eslint-plugin-regexp`                                                                                          |
 | `/security`                                                                       | `jsPlugins`                          | `eslint-plugin-security`                                                                                        |
 | `/sonar`                                                                          | `jsPlugins`                          | `eslint-plugin-sonarjs`                                                                                         |
+| `/stylistic`                                                                      | `jsPlugins`                          | `@stylistic/eslint-plugin`                                                                                      |
 | `/testing`                                                                        | Native Rust (`vitest`) + `jsPlugins` | `eslint-plugin-testing-library`                                                                                 |
 
 ### Documented Oxlint differences and disabled rules
@@ -140,7 +141,7 @@ Rules that cannot run cleanly in Oxlint are explicitly turned off or omitted wit
   - `e18e/no-indexof-equality` is disabled in `/others` because it throws when `parserServices` is absent.
   - `@eslint-react/eslint-plugin` is omitted from `/react` for the same reason; Oxlint's native `react`, `react-perf`, and `jsx-a11y` plugins cover hooks, DOM safety, and JSX checks instead.
 - **Non-JS/TS parsers**: Oxlint only parses JavaScript, TypeScript, JSX, and TSX, so `eslint-plugin-jsonc` and `eslint-plugin-yml` are not included (including `package.json` `jsonc/*` rules in `/overrides`).
-- **Formatting**: `@stylistic/eslint-plugin` and `eslint-plugin-antfu` are omitted assuming `vp fmt` (`oxfmt`) handles formatting. `perfectionist/sort-imports` defaults to `off` to avoid conflicting with `fmt.sortImports` (opt in via `perfectionist({ sortImports: true })`).
+- **Formatting**: `eslint-plugin-antfu` is omitted assuming `vp fmt` (`oxfmt`) handles formatting. `@stylistic/eslint-plugin` is available as the opt-in `/stylistic` layer for projects that enforce style through lint rules instead; do not combine it with `vp fmt` on the same files, because each rewrites the other's output. `perfectionist/sort-imports` defaults to `off` to avoid conflicting with `fmt.sortImports` (opt in via `perfectionist({ sortImports: true })`).
 - **React version**: Oxlint requires a semver string in `settings.react.version` (`"detect"` fails config parsing). `/react` defaults to `"18.3"` (or `"19.0"` when `include.react19` is enabled) and accepts a custom `version`.
 
 ### Custom rules
@@ -155,6 +156,27 @@ They are the same implementations as the ESLint package's `custom()` layer, kept
 [`packages/rules`](https://github.com/JoseGalRe/code-standards/tree/main/packages/rules/src) workspace package with their
 documentation and tests. Oxlint applies autofixes in a single pass, so `custom/no-param-destructuring` may need a second
 `--fix` run: the first one extracts the named parameter type and the second moves the destructuring into the body.
+
+### Stylistic rules
+
+`stylistic()` loads `@stylistic/eslint-plugin` as `style` with the same rules and options as the ESLint package's layer:
+2-space indentation, single quotes, semicolons, 1TBS braces, parenthesized arrow parameters, JSX rules, consistent quoted
+props, and a 128-column limit by default. It accepts every option of the plugin's
+[`configs.customize()`](https://eslint.style/guide/config-presets#configuration-factory) except `pluginName`, plus
+`maxLength`:
+
+```ts
+import { oxlintConfig } from '@josegalre/code-standards-oxlint/core';
+import { stylistic } from '@josegalre/code-standards-oxlint/stylistic';
+import { defineConfig } from 'vite-plus';
+
+export default defineConfig({
+  lint: oxlintConfig(stylistic({ braceStyle: 'stroustrup', indent: 4, maxLength: 100, semi: false })),
+});
+```
+
+Use it instead of a formatter, not alongside one. Oxlint applies autofixes in a single pass, so a file with many style
+violations can need more than one `--fix` run.
 
 ### Public types
 
