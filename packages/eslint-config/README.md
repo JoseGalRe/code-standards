@@ -1,5 +1,10 @@
 # @josegalre/code-standards-eslint
 
+[![release](https://img.shields.io/github/v/release/JoseGalRe/code-standards?filter=eslint-v*&label=release)](https://github.com/JoseGalRe/code-standards/releases?q=eslint-v)
+[![npm](https://img.shields.io/npm/v/@josegalre/code-standards-eslint?label=npm)](https://www.npmjs.com/package/@josegalre/code-standards-eslint)
+[![tests](https://img.shields.io/github/actions/workflow/status/JoseGalRe/code-standards/publish.yml?label=tests)](https://github.com/JoseGalRe/code-standards/actions/workflows/publish.yml)
+[![license](https://img.shields.io/npm/l/@josegalre/code-standards-eslint)](https://github.com/JoseGalRe/code-standards#license)
+
 Composable ESLint flat-config layers, distributed as ESM JavaScript with TypeScript declarations.
 
 ## Installation and optional integrations
@@ -7,15 +12,16 @@ Composable ESLint flat-config layers, distributed as ESM JavaScript with TypeScr
 ESLint is the required peer. Plugin packages are optional peers: install only those needed by the layers you select.
 The supported peer versions are declared in [`package.json`](./package.json).
 
-For example, with Vite+:
+For example, with pnpm or with Vite+:
 
 ```sh
+pnpm add -D @josegalre/code-standards-eslint eslint @eslint/js
 vp add -D @josegalre/code-standards-eslint eslint @eslint/js
 ```
 
 Any package manager can install the package; consumers do not need Vite+. Vite+ is only this repository's development toolchain.
 
-Use independent subpaths for partial installations:
+Use independent subpaths for partial installations, for example in `eslint.config.ts`:
 
 ```ts
 import { eslintConfig } from '@josegalre/code-standards-eslint/core';
@@ -23,6 +29,18 @@ import { javascript } from '@josegalre/code-standards-eslint/javascript';
 
 export default eslintConfig(javascript());
 ```
+
+Run ESLint with pnpm, or through Vite+ with `vp exec`. The flag enables native loading of `eslint.config.ts`; an
+`eslint.config.mjs` works without it:
+
+```sh
+pnpm exec eslint . --flag unstable_native_nodejs_ts_config
+vp exec eslint . --flag unstable_native_nodejs_ts_config
+```
+
+To lint the same project with Oxlint, use
+[`@josegalre/code-standards-oxlint`](https://www.npmjs.com/package/@josegalre/code-standards-oxlint), which offers the
+same layers and custom rules for Vite+ (`vp lint`) and standalone Oxlint.
 
 `eslintConfig` only combines the layers you supply. It does not enable a preset implicitly.
 Pass an empty array (`eslintConfig([])`) when no layers are needed; ESLint requires at least one argument.
@@ -93,8 +111,10 @@ The layer provides three rules:
 - `custom/no-param-destructuring`: moves value destructuring into the body and, with the default `ignoreTypes: false`,
   extracts direct inline object annotations into names such as `ReadProps` for `function read`.
 
-Override their options in a following config object. The repository's `src/rules` directory contains the detailed
-contributor documentation and colocated rule tests; those source files are not included in the tarball.
+Override their options in a following config object. The rules live in the repository's private
+[`packages/rules`](https://github.com/JoseGalRe/code-standards/tree/main/packages/rules/src) workspace package, with the
+detailed contributor documentation and colocated rule tests. The build bundles their compiled code into `dist`; their
+sources and tests are not included in the tarball.
 
 ### Public types
 
@@ -131,7 +151,7 @@ the shared ESLint configurations and custom rules; the native Oxlint command is 
 Type checking continues to use the configured TypeScript compiler through `vp run typecheck`.
 
 The package's `vite.config.ts` owns its `pack` and `test` settings. Formatting settings are shared in the workspace-root
-`vite.config.ts`. The custom rule implementations retain their per-file 100% coverage thresholds.
+`vite.config.ts`. The custom rule implementations in `packages/rules` retain their per-file 100% coverage thresholds.
 
 The workspace pins Vite's alias to the core shipped with Vite+. That wrapper uses the Vite+ release number while
 embedding Vite 8.3.4. The workspace therefore has version-specific peer exceptions for the pinned Vitest, Mocker,
@@ -149,10 +169,14 @@ vp pm pack --filter @josegalre/code-standards-eslint --pack-destination ./artifa
 ```
 
 The `prepack` hook rebuilds the library before creating a tarball. Only `dist` and package metadata/documentation are
-published: source files, tests, development tooling, and plugins are not bundled into the package.
+published: source files, tests, development tooling, and plugins are not bundled into the package. The private
+`@josegalre/code-standards-rules` and `@josegalre/code-standards-utils` workspace packages are the exception: their code
+is bundled into `dist`, so consumers never install them.
 The build emits only `.js` and `.d.ts`, preserving the source directory structure (for example,
 `dist/configs/promise.js`). Output names are stable, without hashed chunks, source maps, or debug annotations.
-No publishing command runs automatically.
+No publishing command runs automatically: pushing an `eslint-v<version>` tag publishes this
+package through the [publish workflow](https://github.com/JoseGalRe/code-standards/blob/main/.github/workflows/publish.yml),
+which checks and builds only this package and the internal packages it bundles.
 
 ## Toolchain references
 

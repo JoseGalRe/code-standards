@@ -1,18 +1,29 @@
 # @josegalre/code-standards-oxlint
 
+[![release](https://img.shields.io/github/v/release/JoseGalRe/code-standards?filter=oxlint-v*&label=release)](https://github.com/JoseGalRe/code-standards/releases?q=oxlint-v)
+[![npm](https://img.shields.io/npm/v/@josegalre/code-standards-oxlint?label=npm)](https://www.npmjs.com/package/@josegalre/code-standards-oxlint)
+[![tests](https://img.shields.io/github/actions/workflow/status/JoseGalRe/code-standards/publish.yml?label=tests)](https://github.com/JoseGalRe/code-standards/actions/workflows/publish.yml)
+[![license](https://img.shields.io/npm/l/@josegalre/code-standards-oxlint)](https://github.com/JoseGalRe/code-standards#license)
+
 Composable Oxlint configuration layers combining Oxlint's native Rust plugins, verified ESLint JS plugins (`jsPlugins`), and custom rules. Distributed as ESM JavaScript with TypeScript declarations for `vite.config.ts` (`vite-plus`) or `oxlint.config.ts`.
 
 ## Installation and optional integrations
 
-`vite-plus` (or standalone `oxlint`) runs the linter. ESLint JS plugin packages are optional peers: install only those needed by the layers you select. Supported peer ranges are declared in [`package.json`](./package.json).
+Either Vite+ (`vite-plus`) or standalone Oxlint (`oxlint`) runs the linter; both are optional peers, so install the one you
+use. ESLint JS plugin packages are optional peers too: install only those needed by the layers you select. Supported peer
+ranges are declared in [`package.json`](./package.json).
 
-For example, with Vite+:
+Use independent subpaths for partial installations. The native Rust layers and `custom()` need no extra peers.
+
+### With Vite+
+
+Install the package with Vite+:
 
 ```sh
 vp add -D @josegalre/code-standards-oxlint vite-plus
 ```
 
-Use independent subpaths for partial installations (zero extra peers needed when using only native Rust layers and custom rules):
+Put the layers in the `lint` field of `vite.config.ts`:
 
 ```ts
 import { oxlintConfig } from '@josegalre/code-standards-oxlint/core';
@@ -23,14 +34,52 @@ import { typescript } from '@josegalre/code-standards-oxlint/typescript';
 import { defineConfig } from 'vite-plus';
 
 export default defineConfig({
-  lint: oxlintConfig(
-    setup(),
-    javascript(),
-    typescript(),
-    custom(),
-  ),
+  lint: oxlintConfig(setup(), javascript(), typescript(), custom()),
 });
 ```
+
+Run it, optionally fixing what can be fixed:
+
+```sh
+vp lint
+vp lint --fix
+```
+
+Vite+ ships the type-aware linter, so `setup()` keeps type-aware rules enabled (`options.typeAware: true`) by default.
+
+### With Oxlint
+
+Install the package with Oxlint and any package manager, for example pnpm:
+
+```sh
+pnpm add -D @josegalre/code-standards-oxlint oxlint
+```
+
+Export the layers from `oxlint.config.ts`, which Oxlint finds on its own:
+
+```ts
+import { oxlintConfig } from '@josegalre/code-standards-oxlint/core';
+import { custom } from '@josegalre/code-standards-oxlint/custom';
+import { javascript } from '@josegalre/code-standards-oxlint/javascript';
+import { setup } from '@josegalre/code-standards-oxlint/setup';
+import { typescript } from '@josegalre/code-standards-oxlint/typescript';
+import { defineConfig } from 'oxlint';
+
+export default defineConfig(oxlintConfig(setup({ typeAware: false }), javascript(), typescript(), custom()));
+```
+
+Run it with Node.js, which Oxlint needs for JavaScript and TypeScript config files (`pnpm exec` does so):
+
+```sh
+pnpm exec oxlint
+pnpm exec oxlint --fix
+```
+
+Standalone Oxlint does not include the type-aware linter, which `setup()` enables by default. Disable it with
+`setup({ typeAware: false })` as above, or install the separate `oxlint-tsgolint` package that Oxlint asks for and keep
+`setup()`.
+
+### Combining layers
 
 `oxlintConfig` merges only the layers you supply into a single flat `OxlintConfig`: deduplicating `plugins`, `jsPlugins`, and `ignorePatterns`, merging `rules`, `env`, `globals`, `categories`, `options`, and `settings` in order, and concatenating `overrides`.
 
@@ -64,22 +113,24 @@ export default defineConfig({
 });
 ```
 
+With standalone Oxlint, pass the same `config.oxlintConfig(...)` call to `defineConfig` from `oxlint` in `oxlint.config.ts`.
+
 **The root eagerly loads every layer and therefore needs every JS plugin peer.** Use `/core` and per-layer subpaths when installing only selected peers.
 
 ### Layers and their peers
 
-| Subpath | Engine | Additional peers |
-| --- | --- | --- |
-| `/core`, `/custom`, `/plugins/custom`, `/types` | Native / built-in JS plugin | None |
-| `/setup`, `/javascript`, `/typescript`, `/promise`, `/node`, `/unicorn`, `/jsdoc` | Native Rust | None |
-| `/overrides` | Overrides only | None; compose with the layers whose rules are overridden |
-| `/others` | `jsPlugins` | `@e18e/eslint-plugin`, `eslint-plugin-de-morgan`, `eslint-plugin-zod` |
-| `/perfectionist` | `jsPlugins` | `eslint-plugin-perfectionist` |
-| `/react` | Native Rust + `jsPlugins` | `eslint-plugin-react-doctor`, `eslint-plugin-react-refresh`, `eslint-plugin-react-you-might-not-need-an-effect` |
-| `/regexp` | `jsPlugins` | `eslint-plugin-regexp` |
-| `/security` | `jsPlugins` | `eslint-plugin-security` |
-| `/sonar` | `jsPlugins` | `eslint-plugin-sonarjs` |
-| `/testing` | Native Rust (`vitest`) + `jsPlugins` | `eslint-plugin-testing-library` |
+| Subpath                                                                           | Engine                               | Additional peers                                                                                                |
+| --------------------------------------------------------------------------------- | ------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| `/core`, `/custom`, `/plugins/custom`, `/types`                                   | Native / built-in JS plugin          | None                                                                                                            |
+| `/setup`, `/javascript`, `/typescript`, `/promise`, `/node`, `/unicorn`, `/jsdoc` | Native Rust                          | None                                                                                                            |
+| `/overrides`                                                                      | Overrides only                       | None; compose with the layers whose rules are overridden                                                        |
+| `/others`                                                                         | `jsPlugins`                          | `@e18e/eslint-plugin`, `eslint-plugin-de-morgan`, `eslint-plugin-zod`                                           |
+| `/perfectionist`                                                                  | `jsPlugins`                          | `eslint-plugin-perfectionist`                                                                                   |
+| `/react`                                                                          | Native Rust + `jsPlugins`            | `eslint-plugin-react-doctor`, `eslint-plugin-react-refresh`, `eslint-plugin-react-you-might-not-need-an-effect` |
+| `/regexp`                                                                         | `jsPlugins`                          | `eslint-plugin-regexp`                                                                                          |
+| `/security`                                                                       | `jsPlugins`                          | `eslint-plugin-security`                                                                                        |
+| `/sonar`                                                                          | `jsPlugins`                          | `eslint-plugin-sonarjs`                                                                                         |
+| `/testing`                                                                        | Native Rust (`vitest`) + `jsPlugins` | `eslint-plugin-testing-library`                                                                                 |
 
 ### Documented Oxlint differences and disabled rules
 
@@ -99,6 +150,11 @@ The `/custom` layer registers three repository rules via `/plugins/custom`:
 - `custom/no-duplicate-imports`: merges compatible duplicate imports without dropping bindings or type modifiers.
 - `custom/no-inline-type-imports`: separates inline `type` specifiers into dedicated type imports.
 - `custom/no-param-destructuring`: moves value destructuring into the body and extracts inline object annotations.
+
+They are the same implementations as the ESLint package's `custom()` layer, kept in the repository's private
+[`packages/rules`](https://github.com/JoseGalRe/code-standards/tree/main/packages/rules/src) workspace package with their
+documentation and tests. Oxlint applies autofixes in a single pass, so `custom/no-param-destructuring` may need a second
+`--fix` run: the first one extracts the named parameter type and the second moves the destructuring into the body.
 
 ### Public types
 
@@ -123,3 +179,11 @@ These types are also re-exported from `/core` and the root entry point. `OxlintR
 vp run @josegalre/code-standards-oxlint#build
 vp pm pack --filter @josegalre/code-standards-oxlint --pack-destination ./artifacts
 ```
+
+The build emits only `.js` and `.d.ts` under `dist`, preserving the source structure. Plugins are not bundled; the private
+`@josegalre/code-standards-rules` and `@josegalre/code-standards-utils` workspace packages are, so consumers never
+install them. The `prepack` hook rebuilds the library before creating a tarball.
+
+Pushing an `oxlint-v<version>` tag publishes this package through the
+[publish workflow](https://github.com/JoseGalRe/code-standards/blob/main/.github/workflows/publish.yml), which checks and
+builds only this package and the internal packages it bundles.

@@ -1,7 +1,7 @@
 # Code Standards
 
-Opinionated, composable linting standards for TypeScript projects. Choose the ESLint layers your project needs, install
-their peers, and keep project-specific decisions in your own configuration.
+Opinionated, composable linting standards for TypeScript projects, for ESLint and Oxlint. Choose the layers your project
+needs, install their peers, and keep project-specific decisions in your own configuration.
 
 **Explicit composition. Optional integrations. Typed configuration. Custom rules.**
 
@@ -10,18 +10,23 @@ their peers, and keep project-specific decisions in your own configuration.
 
 ## Packages
 
-| Package                                                                  | Purpose                                                                                     |
-| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
-| [`@josegalre/code-standards-eslint`](./packages/eslint-config/README.md) | ESLint flat-config layers and local rules, distributed as ESM with TypeScript declarations. |
+| Package                                                                  | Release tag         | Purpose                                                                                                 |
+| ------------------------------------------------------------------------ | ------------------- | ------------------------------------------------------------------------------------------------------- |
+| [`@josegalre/code-standards-eslint`](./packages/eslint-config/README.md) | `eslint-v<version>` | ESLint flat-config layers and local rules, distributed as ESM with TypeScript declarations.             |
+| [`@josegalre/code-standards-oxlint`](./packages/oxlint-config/README.md) | `oxlint-v<version>` | Oxlint layers (native Rust rules plus ESLint JS plugins) and the same local rules, for Vite+ or Oxlint. |
+| `@josegalre/code-standards-rules` (private)                              | —                   | The [custom rules](./packages/rules/src/README.md), bundled into both published packages.               |
+| `@josegalre/code-standards-utils` (private)                              | —                   | Shared rule groups, React/Sonar presets, and helpers, bundled into both published packages.             |
 
-The repository root is a private workspace, not an installable configuration package.
+Each published package is versioned, checked, built, and released on its own. The repository root and the two internal
+packages are private workspaces, not installable packages.
 
 ## Quick start
 
 ### Requirements
 
 - **Node.js 24.21.0 or newer.**
-- **ESLint `^10.13.0`**, the required peer dependency.
+- **ESLint `^10.13.0`**, the required peer dependency of the ESLint package. The Oxlint package runs on Vite+ or Oxlint
+  instead; see [Use Oxlint instead](#use-oxlint-instead).
 - **pnpm 12.14.0 or newer** for workspace development and the commands below. Consumers can use another package manager.
 
 ### 1. Install the package and selected peers
@@ -30,6 +35,14 @@ In an existing TypeScript project:
 
 ```sh
 pnpm add -D @josegalre/code-standards-eslint eslint @eslint/js \
+  @typescript-eslint/eslint-plugin @typescript-eslint/parser \
+  typescript globals
+```
+
+With Vite+, the same installation is:
+
+```sh
+vp add -D @josegalre/code-standards-eslint eslint @eslint/js \
   @typescript-eslint/eslint-plugin @typescript-eslint/parser \
   typescript globals
 ```
@@ -65,11 +78,73 @@ pnpm exec eslint . --flag unstable_native_nodejs_ts_config
 pnpm exec tsc --noEmit
 ```
 
+With Vite+, run the project's local binaries through `vp exec`:
+
+```sh
+vp exec eslint . --flag unstable_native_nodejs_ts_config
+vp exec tsc --noEmit
+```
+
 The ESLint flag enables native loading of `eslint.config.ts`. With `eslint.config.mjs`, the same example works without
 that flag.
 
 Linting does not replace the TypeScript compiler. The JavaScript and TypeScript layers deliberately leave unused-symbol
 checks to TypeScript; enable `noUnusedLocals` and `noUnusedParameters` in your `tsconfig.json` if you want those checks.
+
+### Use Oxlint instead
+
+`@josegalre/code-standards-oxlint` offers the same layer model for Oxlint, run either by Vite+ or by standalone Oxlint.
+The native Rust layers and `custom()` need no extra peers.
+
+#### With Vite+
+
+```sh
+vp add -D @josegalre/code-standards-oxlint vite-plus
+```
+
+```ts
+// vite.config.ts
+import { oxlintConfig } from '@josegalre/code-standards-oxlint/core';
+import { custom } from '@josegalre/code-standards-oxlint/custom';
+import { javascript } from '@josegalre/code-standards-oxlint/javascript';
+import { setup } from '@josegalre/code-standards-oxlint/setup';
+import { typescript } from '@josegalre/code-standards-oxlint/typescript';
+import { defineConfig } from 'vite-plus';
+
+export default defineConfig({
+  lint: oxlintConfig(setup(), javascript(), typescript(), custom()),
+});
+```
+
+```sh
+vp lint
+```
+
+#### With Oxlint
+
+```sh
+pnpm add -D @josegalre/code-standards-oxlint oxlint
+```
+
+```ts
+// oxlint.config.ts
+import { oxlintConfig } from '@josegalre/code-standards-oxlint/core';
+import { custom } from '@josegalre/code-standards-oxlint/custom';
+import { javascript } from '@josegalre/code-standards-oxlint/javascript';
+import { setup } from '@josegalre/code-standards-oxlint/setup';
+import { typescript } from '@josegalre/code-standards-oxlint/typescript';
+import { defineConfig } from 'oxlint';
+
+export default defineConfig(oxlintConfig(setup({ typeAware: false }), javascript(), typescript(), custom()));
+```
+
+```sh
+pnpm exec oxlint
+```
+
+Standalone Oxlint finds `oxlint.config.ts` on its own but does not include the type-aware linter that `setup()` enables by
+default, hence `typeAware: false`; install `oxlint-tsgolint` instead to keep type-aware rules. See the
+[Oxlint package guide](./packages/oxlint-config/README.md) for its layers, peers, and the rules it deliberately leaves out.
 
 ## Choosing layers
 
@@ -88,8 +163,8 @@ Available integrations cover:
 - **Structured data:** JSON/JSONC and YAML.
 - **Local conventions:** the three custom rules below.
 
-See the [layer and peer dependency matrix](./packages/eslint-config/README.md#layers-and-their-peers) for exact subpaths
-and installation requirements. The [workspace ESLint configuration](./eslint.config.ts) demonstrates the complete composition;
+See the layer and peer dependency matrices for [ESLint](./packages/eslint-config/README.md#layers-and-their-peers) and
+[Oxlint](./packages/oxlint-config/README.md#layers-and-their-peers) for exact subpaths and installation requirements. The [workspace ESLint configuration](./eslint.config.ts) demonstrates the complete composition;
 it is not a dependency-minimal starting point.
 
 ### Scope and defaults
@@ -105,18 +180,19 @@ it is not a dependency-minimal starting point.
 
 ## Custom rules
 
-The opt-in `custom()` layer registers these rules under the `custom` namespace for TypeScript and TSX:
+The opt-in `custom()` layer of both packages registers these rules under the `custom` namespace for TypeScript and TSX
+(in Oxlint, as a JS plugin):
 
-| Rule                                                                                                   | Purpose                                                                                                 |
-| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
-| [`custom/no-duplicate-imports`](./packages/eslint-config/src/rules/no-duplicate-imports/README.md)     | Detect duplicate imports and named re-exports; merge compatible declarations.                           |
-| [`custom/no-inline-type-imports`](./packages/eslint-config/src/rules/no-inline-type-imports/README.md) | Move inline `type` specifiers into dedicated type imports.                                              |
-| [`custom/no-param-destructuring`](./packages/eslint-config/src/rules/no-param-destructuring/README.md) | Move parameter destructuring into the function body and extract inline object types into named aliases. |
+| Rule                                                                                     | Purpose                                                                                                 |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| [`custom/no-duplicate-imports`](./packages/rules/src/no-duplicate-imports/README.md)     | Detect duplicate imports and named re-exports; merge compatible declarations.                           |
+| [`custom/no-inline-type-imports`](./packages/rules/src/no-inline-type-imports/README.md) | Move inline `type` specifiers into dedicated type imports.                                              |
+| [`custom/no-param-destructuring`](./packages/rules/src/no-param-destructuring/README.md) | Move parameter destructuring into the function body and extract inline object types into named aliases. |
 
 The layer supplies the rules, not a TypeScript parser; pair it with `typescript()` or configure a compatible parser
 yourself. Some cases intentionally report without an autofix. Each rule's documentation explains its options and fix boundaries.
 
-For preset options, rule defaults, and test conventions, read the [custom rules guide](./packages/eslint-config/src/rules/README.md).
+For preset options, rule defaults, and test conventions, read the [custom rules guide](./packages/rules/src/README.md).
 
 ## Development
 
@@ -140,8 +216,15 @@ Run the following commands from the repository root. The workspace scripts use t
 | `pnpm fmt:check`     | Check workspace formatting, including Markdown.            |
 | `pnpm build`         | Build the distributable library artifacts.                 |
 
-ESLint remains the validator for these configurations and custom rules; the native Oxlint command is not a replacement.
-Vite+ handles task orchestration, testing, formatting, and library packaging.
+This repository validates its own sources with ESLint and the [workspace ESLint configuration](./eslint.config.ts); the
+Oxlint package is checked by its end-to-end test, which lints sample files with every layer. Vite+ handles task
+orchestration, testing, formatting, and library packaging.
+
+To check one package and the internal packages it bundles, filter the task with `<name>...`, as the release workflow does:
+
+```sh
+pnpm exec vp run -F '@josegalre/code-standards-oxlint...' test
+```
 
 ### Work on a custom rule
 
@@ -149,38 +232,56 @@ Keep each rule's implementation, `*-test.ts` suite, and README together in its o
 the locally installed tool:
 
 ```sh
-pnpm exec vp run @josegalre/code-standards-eslint#test src/rules/no-param-destructuring
+pnpm exec vp run @josegalre/code-standards-rules#test no-param-destructuring
 ```
 
 Rule tests use ESLint's `RuleTester` and real-linter regression cases. Each of the three custom rule implementations has
 per-file **100% statement, branch, function, and line coverage thresholds**. See the
-[testing guide](./packages/eslint-config/src/rules/README.md#run-the-tests) for watch mode and focused coverage commands.
+[testing guide](./packages/rules/src/README.md#run-the-tests) for the coverage command.
 
 ### Repository layout
 
 ```text
-packages/eslint-config/
-  src/configs/       Composable flat-config layers
-  src/rules/         Custom rules, colocated tests, and rule documentation
-  src/utils/         Internal utilities and their tests
-  scripts/           ESLint rule-type generation
-  vite.config.ts     Package build and test configuration
-eslint.config.ts     Workspace composition of all ESLint layers
-vite.config.ts       Shared formatting configuration
+packages/eslint-config/    @josegalre/code-standards-eslint
+  src/configs/             Composable flat-config layers
+  scripts/                 ESLint rule-type generation
+packages/oxlint-config/    @josegalre/code-standards-oxlint
+  src/configs/             Composable Oxlint layers
+  src/plugins/custom.ts    Oxlint JS plugin exposing the custom rules
+  scripts/                 Oxlint rule-type generation
+packages/rules/            Private: custom rules, colocated tests, and rule documentation
+packages/utils/            Private: shared rule groups, presets, helpers, and their tests
+scripts/                   Release helpers used by the publish workflow
+eslint.config.ts           Workspace composition of all ESLint layers
+vite.config.ts             Shared formatting configuration and release-script tests
 ```
 
 ## Builds and releases
 
-The ESLint package ships ESM `.js` files and `.d.ts` declarations with stable paths matching the source structure.
-Plugins are not bundled, and builds emit no source maps or hashed chunks. The package's `prepack` hook rebuilds the
-library before a tarball is created; building alone does not publish anything.
+Both packages ship ESM `.js` files and `.d.ts` declarations with stable paths matching the source structure. Plugins are
+not bundled; the private `rules` and `utils` packages are. Builds emit no source maps or hashed chunks. Each package's
+`prepack` hook rebuilds the library before a tarball is created; building alone does not publish anything.
 
-See [Build and package](./packages/eslint-config/README.md#build-and-package) for the distinction between building the
-library and creating a package-manager tarball.
+See Build and package for [ESLint](./packages/eslint-config/README.md#build-and-package) and
+[Oxlint](./packages/oxlint-config/README.md#build-and-package) for the distinction between building the library and
+creating a package-manager tarball.
 
-Pushing a `v*` tag triggers the [publish workflow](./.github/workflows/publish.yml), which checks the package version,
-runs type checking, tests, and the build, then publishes to npm using trusted publishing (OIDC).
-The tag must match the `version` in the [package manifest](./packages/eslint-config/package.json), prefixed with `v`.
+Each package is released independently by pushing its own tag, which triggers the
+[publish workflow](./.github/workflows/publish.yml):
+
+| Tag                 | Package                                                           |
+| ------------------- | ----------------------------------------------------------------- |
+| `eslint-v<version>` | [`packages/eslint-config`](./packages/eslint-config/package.json) |
+| `oxlint-v<version>` | [`packages/oxlint-config`](./packages/oxlint-config/package.json) |
+
+Releases up to 0.1.5 of the ESLint package used plain `v<version>` tags, which no longer trigger the workflow.
+
+The version in the tag must match that package's `version`. The workflow type-checks, lints, tests, and builds only that
+package and the internal packages it bundles, publishes it to npm with trusted publishing (OIDC) and provenance unless
+the version is already there, and creates the GitHub release from the matching section of the package's `CHANGELOG.md`.
+
+A package that is not on npm yet needs a one-time manual publish before its trusted publisher can be configured on
+npmjs.com; allow `npm publish` in that configuration, since the workflow publishes directly.
 
 ## License
 
