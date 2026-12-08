@@ -1,5 +1,17 @@
 # @josegalre/code-standards-eslint
 
+## 0.2.0
+
+### Minor Changes
+
+- `stylistic()` accepts every `configs.customize()` option of `@stylistic/eslint-plugin` except `pluginName`, plus `maxLength` (default `128`) and `files`. The layer's own rules (`brace-style`, the JSX rules, `max-len`, and `padding-line-between-statements`) follow `braceStyle`, `jsx`, `indent`, and `severity`, so options such as `semi: false`, `braceStyle: 'allman'`, `jsx: false`, or `severity: 'warn'` now apply to the whole layer. Without options the rules are unchanged except `style/multiline-ternary`, which is no longer turned off and follows `configs.customize()` (`always-multiline`).
+- `setup({ env: { browser, node } })` selects the browser and Node.js globals; both default to `true`.
+- `antfu()`, `custom()`, `javascript()`, `jsdoc()`, `node()`, `others()`, `perfectionist()`, `promise()`, `react()`, `regexp()`, `security()`, `sonar()`, `stylistic()`, `testing()`, and `unicorn()` accept `files` to replace their default globs, for example to lint `.js` and `.jsx` files.
+- `perfectionist()` accepts `type` (`'alphabetical' | 'line-length' | 'natural'`) and `order` (`'asc' | 'desc'`), applied to every perfectionist rule. The default is now `natural` for all of them: the recommended preset rules and `sort-imports` previously sorted alphabetically, so names with numbers (`x2` before `x10`) and intersection types (named types before object literals) can be reordered. Import groups keep their order. Pass `type: 'alphabetical'` to keep the previous order for those rules.
+- `testing({ framework })` selects the Testing Library preset (`angular`, `dom`, `marko`, `react`, `svelte`, or `vue`); the default stays `react`.
+- `jsonc({ indent })` sets the `jsonc/indent` indentation (default `2`).
+- `sonarjs/cognitive-complexity` now uses the SonarJS default threshold of 15 instead of 64. Set the rule in your own config to keep a higher threshold.
+
 ## 0.1.7
 
 ### Patch Changes
