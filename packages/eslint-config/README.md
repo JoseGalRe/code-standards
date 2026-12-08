@@ -10,7 +10,8 @@ Composable ESLint flat-config layers, distributed as ESM JavaScript with TypeScr
 ## Installation and optional integrations
 
 ESLint is the required peer. Plugin packages are optional peers: install only those needed by the layers you select.
-The supported peer versions are declared in [`package.json`](./package.json).
+The supported peer versions are declared in the published `package.json`; each range starts at the version the
+package is tested with.
 
 For example, with pnpm or with Vite+:
 

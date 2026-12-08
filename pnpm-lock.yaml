@@ -7,12 +7,96 @@ settings:
 
 catalogs:
   default:
+    '@e18e/eslint-plugin':
+      specifier: 0.8.1
+      version: 0.8.1
+    '@eslint-react/eslint-plugin':
+      specifier: 5.30.8
+      version: 5.30.8
+    '@eslint/js':
+      specifier: 10.0.1
+      version: 10.0.1
+    '@stylistic/eslint-plugin':
+      specifier: 6.0.1
+      version: 6.0.1
     '@types/node':
       specifier: 24.19.1
       version: 24.19.1
+    '@typescript-eslint/eslint-plugin':
+      specifier: 8.74.0
+      version: 8.74.0
+    '@typescript-eslint/parser':
+      specifier: 8.74.0
+      version: 8.74.0
+    '@typescript-eslint/utils':
+      specifier: 8.74.0
+      version: 8.74.0
+    '@vitest/coverage-v8':
+      specifier: 5.1.2
+      version: 5.1.2
+    '@vitest/eslint-plugin':
+      specifier: 1.6.28
+      version: 1.6.28
     eslint:
       specifier: 10.16.0
       version: 10.16.0
+    eslint-plugin-antfu:
+      specifier: 3.3.1
+      version: 3.3.1
+    eslint-plugin-de-morgan:
+      specifier: 2.3.0
+      version: 2.3.0
+    eslint-plugin-jsdoc:
+      specifier: 65.7.3
+      version: 65.7.3
+    eslint-plugin-jsonc:
+      specifier: 3.4.2
+      version: 3.4.2
+    eslint-plugin-n:
+      specifier: 18.6.0
+      version: 18.6.0
+    eslint-plugin-perfectionist:
+      specifier: 5.14.0
+      version: 5.14.0
+    eslint-plugin-promise:
+      specifier: 7.3.0
+      version: 7.3.0
+    eslint-plugin-react-doctor:
+      specifier: 0.9.23
+      version: 0.9.23
+    eslint-plugin-react-refresh:
+      specifier: 0.5.8
+      version: 0.5.8
+    eslint-plugin-react-you-might-not-need-an-effect:
+      specifier: 1.4.0
+      version: 1.4.0
+    eslint-plugin-regexp:
+      specifier: 3.3.3
+      version: 3.3.3
+    eslint-plugin-security:
+      specifier: 4.2.1
+      version: 4.2.1
+    eslint-plugin-sonarjs:
+      specifier: 4.2.3
+      version: 4.2.3
+    eslint-plugin-testing-library:
+      specifier: 7.16.3
+      version: 7.16.3
+    eslint-plugin-unicorn:
+      specifier: 80.0.0
+      version: 80.0.0
+    eslint-plugin-yml:
+      specifier: 3.10.1
+      version: 3.10.1
+    eslint-plugin-zod:
+      specifier: 5.4.0
+      version: 5.4.0
+    globals:
+      specifier: 17.15.0
+      version: 17.15.0
+    oxlint:
+      specifier: 1.96.0
+      version: 1.96.0
     typescript:
       specifier: 6.0.3
       version: 6.0.3
@@ -40,13 +124,13 @@ importers:
   packages/eslint-config:
     devDependencies:
       '@e18e/eslint-plugin':
-        specifier: 0.8.1
+        specifier: 'catalog:'
         version: 0.8.1(eslint@10.16.0)(oxlint@1.96.0)
       '@eslint-react/eslint-plugin':
-        specifier: 5.30.8
+        specifier: 'catalog:'
         version: 5.30.8(eslint@10.16.0)(typescript@6.0.3)
       '@eslint/js':
-        specifier: 10.0.1
+        specifier: 'catalog:'
         version: 10.0.1(eslint@10.16.0)
       '@josegalre/code-standards-rules':
         specifier: workspace:*
@@ -55,82 +139,82 @@ importers:
         specifier: workspace:*
         version: link:../utils
       '@stylistic/eslint-plugin':
-        specifier: 6.0.1
+        specifier: 'catalog:'
         version: 6.0.1(eslint@10.16.0)(oxlint@1.96.0)
       '@types/node':
         specifier: 'catalog:'
         version: 24.19.1
       '@typescript-eslint/eslint-plugin':
-        specifier: 8.74.0
+        specifier: 'catalog:'
         version: 8.74.0(@typescript-eslint/parser@8.74.0)(eslint@10.16.0)(typescript@6.0.3)
       '@typescript-eslint/parser':
-        specifier: 8.74.0
+        specifier: 'catalog:'
         version: 8.74.0(eslint@10.16.0)(typescript@6.0.3)
       '@typescript-eslint/utils':
-        specifier: 8.74.0
+        specifier: 'catalog:'
         version: 8.74.0(eslint@10.16.0)(typescript@6.0.3)
       '@vitest/coverage-v8':
-        specifier: 5.1.2
+        specifier: 'catalog:'
         version: 5.1.2(@vitest/browser@5.1.2)(vitest@5.1.2)
       '@vitest/eslint-plugin':
-        specifier: 1.6.28
+        specifier: 'catalog:'
         version: 1.6.28(@typescript-eslint/eslint-plugin@8.74.0)(eslint@10.16.0)(typescript@6.0.3)(vitest@5.1.2)
       eslint:
         specifier: 'catalog:'
         version: 10.16.0
       eslint-plugin-antfu:
-        specifier: 3.3.1
+        specifier: 'catalog:'
         version: 3.3.1(eslint@10.16.0)
       eslint-plugin-de-morgan:
-        specifier: 2.3.0
+        specifier: 'catalog:'
         version: 2.3.0(eslint@10.16.0)
       eslint-plugin-jsdoc:
-        specifier: 65.7.3
+        specifier: 'catalog:'
         version: 65.7.3(eslint@10.16.0)(typescript@6.0.3)
       eslint-plugin-jsonc:
-        specifier: 3.4.2
+        specifier: 'catalog:'
         version: 3.4.2(eslint@10.16.0)
       eslint-plugin-n:
-        specifier: 18.6.0
+        specifier: 'catalog:'
         version: 18.6.0(eslint@10.16.0)(typescript@6.0.3)
       eslint-plugin-perfectionist:
-        specifier: 5.14.0
+        specifier: 'catalog:'
         version: 5.14.0(eslint@10.16.0)(typescript@6.0.3)
       eslint-plugin-promise:
-        specifier: 7.3.0
+        specifier: 'catalog:'
         version: 7.3.0(eslint@10.16.0)
       eslint-plugin-react-doctor:
-        specifier: 0.9.23
+        specifier: 'catalog:'
         version: 0.9.23
       eslint-plugin-react-refresh:
-        specifier: 0.5.8
+        specifier: 'catalog:'
         version: 0.5.8(eslint@10.16.0)
       eslint-plugin-react-you-might-not-need-an-effect:
-        specifier: 1.4.0
+        specifier: 'catalog:'
         version: 1.4.0(eslint@10.16.0)
       eslint-plugin-regexp:
-        specifier: 3.3.3
+        specifier: 'catalog:'
         version: 3.3.3(eslint@10.16.0)
       eslint-plugin-security:
-        specifier: 4.2.1
+        specifier: 'catalog:'
         version: 4.2.1
       eslint-plugin-sonarjs:
-        specifier: 4.2.3
+        specifier: 'catalog:'
         version: 4.2.3(eslint@10.16.0)
       eslint-plugin-testing-library:
-        specifier: 7.16.3
+        specifier: 'catalog:'
         version: 7.16.3(eslint@10.16.0)(typescript@6.0.3)
       eslint-plugin-unicorn:
-        specifier: 80.0.0
+        specifier: 'catalog:'
         version: 80.0.0(eslint@10.16.0)(typescript@6.0.3)
       eslint-plugin-yml:
-        specifier: 3.10.1
+        specifier: 'catalog:'
         version: 3.10.1(eslint@10.16.0)
       eslint-plugin-zod:
-        specifier: 5.4.0
+        specifier: 'catalog:'
         version: 5.4.0(eslint@10.16.0)(oxlint@1.96.0)(zod@4.6.7)
       globals:
-        specifier: 17.15.0
+        specifier: 'catalog:'
         version: 17.15.0
       typescript:
         specifier: 'catalog:'
@@ -142,7 +226,7 @@ importers:
   packages/oxlint-config:
     devDependencies:
       '@e18e/eslint-plugin':
-        specifier: 0.8.1
+        specifier: 'catalog:'
         version: 0.8.1(eslint@10.16.0)(oxlint@1.96.0)
       '@josegalre/code-standards-rules':
         specifier: workspace:*
@@ -154,46 +238,46 @@ importers:
         specifier: 'catalog:'
         version: 24.19.1
       '@typescript-eslint/utils':
-        specifier: 8.74.0
+        specifier: 'catalog:'
         version: 8.74.0(eslint@10.16.0)(typescript@6.0.3)
       '@vitest/coverage-v8':
-        specifier: 5.1.2
+        specifier: 'catalog:'
         version: 5.1.2(@vitest/browser@5.1.2)(vitest@5.1.2)
       eslint:
         specifier: 'catalog:'
         version: 10.16.0
       eslint-plugin-de-morgan:
-        specifier: 2.3.0
+        specifier: 'catalog:'
         version: 2.3.0(eslint@10.16.0)
       eslint-plugin-perfectionist:
-        specifier: 5.14.0
+        specifier: 'catalog:'
         version: 5.14.0(eslint@10.16.0)(typescript@6.0.3)
       eslint-plugin-react-doctor:
-        specifier: 0.9.23
+        specifier: 'catalog:'
         version: 0.9.23
       eslint-plugin-react-refresh:
-        specifier: 0.5.8
+        specifier: 'catalog:'
         version: 0.5.8(eslint@10.16.0)
       eslint-plugin-react-you-might-not-need-an-effect:
-        specifier: 1.4.0
+        specifier: 'catalog:'
         version: 1.4.0(eslint@10.16.0)
       eslint-plugin-regexp:
-        specifier: 3.3.3
+        specifier: 'catalog:'
         version: 3.3.3(eslint@10.16.0)
       eslint-plugin-security:
-        specifier: 4.2.1
+        specifier: 'catalog:'
         version: 4.2.1
       eslint-plugin-sonarjs:
-        specifier: 4.2.3
+        specifier: 'catalog:'
         version: 4.2.3(eslint@10.16.0)
       eslint-plugin-testing-library:
-        specifier: 7.16.3
+        specifier: 'catalog:'
         version: 7.16.3(eslint@10.16.0)(typescript@6.0.3)
       eslint-plugin-zod:
-        specifier: 5.4.0
+        specifier: 'catalog:'
         version: 5.4.0(eslint@10.16.0)(oxlint@1.96.0)(zod@4.6.7)
       oxlint:
-        specifier: 1.96.0
+        specifier: 'catalog:'
         version: 1.96.0(vite-plus@1.9.0)
       typescript:
         specifier: 'catalog:'
@@ -208,13 +292,13 @@ importers:
         specifier: 'catalog:'
         version: 24.19.1
       '@typescript-eslint/parser':
-        specifier: 8.74.0
+        specifier: 'catalog:'
         version: 8.74.0(eslint@10.16.0)(typescript@6.0.3)
       '@typescript-eslint/utils':
-        specifier: 8.74.0
+        specifier: 'catalog:'
         version: 8.74.0(eslint@10.16.0)(typescript@6.0.3)
       '@vitest/coverage-v8':
-        specifier: 5.1.2
+        specifier: 'catalog:'
         version: 5.1.2(@vitest/browser@5.1.2)(vitest@5.1.2)
       eslint:
         specifier: 'catalog:'
@@ -232,7 +316,7 @@ importers:
         specifier: 'catalog:'
         version: 24.19.1
       '@vitest/coverage-v8':
-        specifier: 5.1.2
+        specifier: 'catalog:'
         version: 5.1.2(@vitest/browser@5.1.2)(vitest@5.1.2)
       eslint:
         specifier: 'catalog:'

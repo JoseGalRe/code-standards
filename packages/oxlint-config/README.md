@@ -11,7 +11,7 @@ Composable Oxlint configuration layers combining Oxlint's native Rust plugins, v
 
 Either Vite+ (`vite-plus`) or standalone Oxlint (`oxlint`) runs the linter; both are optional peers, so install the one you
 use. ESLint JS plugin packages are optional peers too: install only those needed by the layers you select. Supported peer
-ranges are declared in [`package.json`](./package.json).
+ranges are declared in the published `package.json`; each range starts at the version the package is tested with.
 
 Use independent subpaths for partial installations. The native Rust layers and `custom()` need no extra peers.
 

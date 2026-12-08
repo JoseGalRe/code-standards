@@ -48,7 +48,8 @@ vp add -D @josegalre/code-standards-eslint eslint @eslint/js \
 ```
 
 This installs the peers for the `setup()`, `javascript()`, and `typescript()` layers used below. The `custom()` layer needs
-no additional plugin package. Check the [supported peer ranges](./packages/eslint-config/package.json) when selecting versions.
+no additional plugin package. Check the supported peer ranges (the `peers` catalog of
+[`pnpm-workspace.yaml`](./pnpm-workspace.yaml), published as plain ranges) when selecting versions.
 
 ### 2. Create `eslint.config.ts`
 
@@ -206,6 +207,11 @@ pnpm install --frozen-lockfile
 
 Run the following commands from the repository root. The workspace scripts use the pinned Vite+ toolchain; no global
 `vp` installation is required. Development installs all plugin integrations so the complete package can be checked.
+
+Dependency versions live in the catalogs of [`pnpm-workspace.yaml`](./pnpm-workspace.yaml): the default catalog pins
+the exact tested version of every external development dependency (`catalog:`), and the `peers` catalog holds the
+published packages' peer ranges (`catalog:peers`), which `pnpm publish` replaces with the plain range. When you update
+a plugin, change both entries so the peer minimum stays the tested version; `scripts/catalog-test.ts` fails otherwise.
 
 | Command              | Purpose                                                    |
 | -------------------- | ---------------------------------------------------------- |
