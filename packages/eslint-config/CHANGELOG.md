@@ -1,5 +1,11 @@
 # @josegalre/code-standards-eslint
 
+## 0.1.7
+
+### Patch Changes
+
+- Peer dependency ranges now start at the versions the package is tested with. `@stylistic/eslint-plugin` moves from `^5.10.0` to `^6.0.1` and `eslint-plugin-unicorn` from `^78.0.0` to `^80.0.0`: the previous ranges excluded the tested majors and reported peer conflicts with them. The other minimums rise to the tested versions (for example `eslint` `^10.16.0`, `@typescript-eslint/*` `^8.74.0`, `eslint-plugin-react-you-might-not-need-an-effect` `^1.4.0`), so older plugin versions now report a peer warning.
+
 ## 0.1.6
 
 ### Patch Changes
