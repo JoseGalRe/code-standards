@@ -1,4 +1,8 @@
-import { noDuplicateImports, noInlineTypeImports, noParamDestructuring } from '../rules/index.ts';
+import {
+  noDuplicateImports,
+  noInlineTypeImports,
+  noParamDestructuring,
+} from '@josegalre/code-standards-rules';
 
 import type { EslintConfig } from '../types.ts';
 

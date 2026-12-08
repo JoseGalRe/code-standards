@@ -6,10 +6,15 @@ export default defineConfig({
   pack: {
     clean: true,
     deps: {
+      alwaysBundle: [/^@josegalre\/code-standards-(rules|utils)(\/|$)/],
       neverBundle: true,
+      onlyBundle: false,
     },
     dts: {
       sourcemap: false,
+      tsc: {
+        eager: true,
+      },
     },
     entry: {
       'configs/*': ['src/configs/*.ts', '!src/configs/index.ts', '!src/configs/*{.,-}test.ts'],
@@ -32,19 +37,9 @@ export default defineConfig({
   test: {
     coverage: {
       exclude: [...exclude, '**/{*-test,*-types,index}.{js,ts,jsx,tsx}', '**/*.json'],
-      thresholds: {
-        'src/rules/no-*/no-*.ts': {
-          branches: 100,
-          functions: 100,
-          lines: 100,
-          perFile: true,
-          statements: 100,
-        },
-      },
     },
     environment: 'node',
     globals: true,
     include: ['src/**/*{.,-}test.ts'],
-    setupFiles: ['./src/test/setup.ts'],
   },
 });

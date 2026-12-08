@@ -24,6 +24,9 @@ importers:
 
   .:
     devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 24.19.1
       eslint:
         specifier: 'catalog:'
         version: 10.16.0
@@ -45,6 +48,12 @@ importers:
       '@eslint/js':
         specifier: 10.0.1
         version: 10.0.1(eslint@10.16.0)
+      '@josegalre/code-standards-rules':
+        specifier: workspace:*
+        version: link:../rules
+      '@josegalre/code-standards-utils':
+        specifier: workspace:*
+        version: link:../utils
       '@stylistic/eslint-plugin':
         specifier: 6.0.1
         version: 6.0.1(eslint@10.16.0)(oxlint@1.96.0)
@@ -123,6 +132,111 @@ importers:
       globals:
         specifier: 17.15.0
         version: 17.15.0
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      vite-plus:
+        specifier: 'catalog:'
+        version: 1.9.0(@types/node@24.19.1)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(typescript@6.0.3)(yaml@2.9.1)
+
+  packages/oxlint-config:
+    devDependencies:
+      '@e18e/eslint-plugin':
+        specifier: 0.8.1
+        version: 0.8.1(eslint@10.16.0)(oxlint@1.96.0)
+      '@josegalre/code-standards-rules':
+        specifier: workspace:*
+        version: link:../rules
+      '@josegalre/code-standards-utils':
+        specifier: workspace:*
+        version: link:../utils
+      '@types/node':
+        specifier: 'catalog:'
+        version: 24.19.1
+      '@typescript-eslint/utils':
+        specifier: 8.74.0
+        version: 8.74.0(eslint@10.16.0)(typescript@6.0.3)
+      '@vitest/coverage-v8':
+        specifier: 5.1.2
+        version: 5.1.2(@vitest/browser@5.1.2)(vitest@5.1.2)
+      eslint:
+        specifier: 'catalog:'
+        version: 10.16.0
+      eslint-plugin-de-morgan:
+        specifier: 2.3.0
+        version: 2.3.0(eslint@10.16.0)
+      eslint-plugin-perfectionist:
+        specifier: 5.14.0
+        version: 5.14.0(eslint@10.16.0)(typescript@6.0.3)
+      eslint-plugin-react-doctor:
+        specifier: 0.9.23
+        version: 0.9.23
+      eslint-plugin-react-refresh:
+        specifier: 0.5.8
+        version: 0.5.8(eslint@10.16.0)
+      eslint-plugin-react-you-might-not-need-an-effect:
+        specifier: 1.4.0
+        version: 1.4.0(eslint@10.16.0)
+      eslint-plugin-regexp:
+        specifier: 3.3.3
+        version: 3.3.3(eslint@10.16.0)
+      eslint-plugin-security:
+        specifier: 4.2.1
+        version: 4.2.1
+      eslint-plugin-sonarjs:
+        specifier: 4.2.3
+        version: 4.2.3(eslint@10.16.0)
+      eslint-plugin-testing-library:
+        specifier: 7.16.3
+        version: 7.16.3(eslint@10.16.0)(typescript@6.0.3)
+      eslint-plugin-zod:
+        specifier: 5.4.0
+        version: 5.4.0(eslint@10.16.0)(oxlint@1.96.0)(zod@4.6.7)
+      oxlint:
+        specifier: 1.96.0
+        version: 1.96.0(vite-plus@1.9.0)
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      vite-plus:
+        specifier: 'catalog:'
+        version: 1.9.0(@types/node@24.19.1)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(typescript@6.0.3)(yaml@2.9.1)
+
+  packages/rules:
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 24.19.1
+      '@typescript-eslint/parser':
+        specifier: 8.74.0
+        version: 8.74.0(eslint@10.16.0)(typescript@6.0.3)
+      '@typescript-eslint/utils':
+        specifier: 8.74.0
+        version: 8.74.0(eslint@10.16.0)(typescript@6.0.3)
+      '@vitest/coverage-v8':
+        specifier: 5.1.2
+        version: 5.1.2(@vitest/browser@5.1.2)(vitest@5.1.2)
+      eslint:
+        specifier: 'catalog:'
+        version: 10.16.0
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      vite-plus:
+        specifier: 'catalog:'
+        version: 1.9.0(@types/node@24.19.1)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(typescript@6.0.3)(yaml@2.9.1)
+
+  packages/utils:
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 24.19.1
+      '@vitest/coverage-v8':
+        specifier: 5.1.2
+        version: 5.1.2(@vitest/browser@5.1.2)(vitest@5.1.2)
+      eslint:
+        specifier: 'catalog:'
+        version: 10.16.0
       typescript:
         specifier: 'catalog:'
         version: 6.0.3

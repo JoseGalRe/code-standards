@@ -1,13 +1,13 @@
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
+import { jsonSchemaToType } from '@josegalre/code-standards-utils/json-schema-to-type';
 import { builtinRules } from 'eslint/use-at-your-own-risk';
 import { format } from 'vite-plus/fmt';
 
 import * as eslintConfig from '../src/configs/index.ts';
-import { jsonSchemaToType } from '../src/utils/json-schema-to-type/json-schema-to-type.ts';
 
-import type { JsonSchema } from '../src/utils/json-schema-to-type/json-schema-to-type-types.ts';
+import type { JsonSchema } from '@josegalre/code-standards-utils/json-schema-to-type';
 import type { Linter } from 'eslint';
 
 /**

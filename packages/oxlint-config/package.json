@@ -1,0 +1,202 @@
+{
+  "name": "@josegalre/code-standards-oxlint",
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Shared Oxlint config for code standards",
+  "author": "Jose Adolfo Galdamez <jose@galre.dev>",
+  "license": "MIT",
+  "repository": {
+    "directory": "packages/oxlint-config",
+    "type": "git",
+    "url": "https://github.com/JoseGalRe/code-standards.git"
+  },
+  "keywords": [
+    "oxlint",
+    "oxlintconfig",
+    "vite-plus"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./core": {
+      "types": "./dist/core.d.ts",
+      "default": "./dist/core.js"
+    },
+    "./custom": {
+      "types": "./dist/configs/custom.d.ts",
+      "default": "./dist/configs/custom.js"
+    },
+    "./javascript": {
+      "types": "./dist/configs/javascript.d.ts",
+      "default": "./dist/configs/javascript.js"
+    },
+    "./jsdoc": {
+      "types": "./dist/configs/jsdoc.d.ts",
+      "default": "./dist/configs/jsdoc.js"
+    },
+    "./node": {
+      "types": "./dist/configs/node.d.ts",
+      "default": "./dist/configs/node.js"
+    },
+    "./others": {
+      "types": "./dist/configs/others.d.ts",
+      "default": "./dist/configs/others.js"
+    },
+    "./overrides": {
+      "types": "./dist/configs/overrides.d.ts",
+      "default": "./dist/configs/overrides.js"
+    },
+    "./perfectionist": {
+      "types": "./dist/configs/perfectionist.d.ts",
+      "default": "./dist/configs/perfectionist.js"
+    },
+    "./plugins/custom": {
+      "types": "./dist/plugins/custom.d.ts",
+      "default": "./dist/plugins/custom.js"
+    },
+    "./promise": {
+      "types": "./dist/configs/promise.d.ts",
+      "default": "./dist/configs/promise.js"
+    },
+    "./react": {
+      "types": "./dist/configs/react.d.ts",
+      "default": "./dist/configs/react.js"
+    },
+    "./regexp": {
+      "types": "./dist/configs/regexp.d.ts",
+      "default": "./dist/configs/regexp.js"
+    },
+    "./security": {
+      "types": "./dist/configs/security.d.ts",
+      "default": "./dist/configs/security.js"
+    },
+    "./setup": {
+      "types": "./dist/configs/setup.d.ts",
+      "default": "./dist/configs/setup.js"
+    },
+    "./sonar": {
+      "types": "./dist/configs/sonar.d.ts",
+      "default": "./dist/configs/sonar.js"
+    },
+    "./testing": {
+      "types": "./dist/configs/testing.d.ts",
+      "default": "./dist/configs/testing.js"
+    },
+    "./types": {
+      "types": "./dist/types.d.ts"
+    },
+    "./typescript": {
+      "types": "./dist/configs/typescript.d.ts",
+      "default": "./dist/configs/typescript.js"
+    },
+    "./unicorn": {
+      "types": "./dist/configs/unicorn.d.ts",
+      "default": "./dist/configs/unicorn.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "pnpm": ">=12.14.0",
+    "node": ">=24.21.0"
+  },
+  "scripts": {
+    "build": "vp pack",
+    "generate:oxlint-types": "node ./scripts/generate-oxlint-types.ts",
+    "eslint": "eslint --cache --cache-location ./node_modules/.cache/eslint.json --flag unstable_native_nodejs_ts_config --concurrency auto",
+    "eslint:check": "eslint ./src ./scripts --ext .ts,.tsx,.json --cache --cache-location ./node_modules/.cache/eslint.json --flag unstable_native_nodejs_ts_config --concurrency auto",
+    "eslint:fix": "eslint ./src ./scripts --ext .ts,.tsx,.json --cache --cache-location ./node_modules/.cache/eslint.json --flag unstable_native_nodejs_ts_config --concurrency auto --fix",
+    "prepack": "vp run build",
+    "test": "vp test",
+    "test:watch": "vp test watch",
+    "test:related": "vp test related",
+    "test:coverage": "vp test run --coverage",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "peerDependencies": {
+    "@e18e/eslint-plugin": "^0.8.1",
+    "eslint-plugin-de-morgan": "^2.2.1",
+    "eslint-plugin-perfectionist": "^5.13.0",
+    "eslint-plugin-react-doctor": "^0.9.18",
+    "eslint-plugin-react-refresh": "^0.5.7",
+    "eslint-plugin-react-you-might-not-need-an-effect": "^1.0.2",
+    "eslint-plugin-regexp": "^3.3.1",
+    "eslint-plugin-security": "^4.2.0",
+    "eslint-plugin-sonarjs": "^4.2.2",
+    "eslint-plugin-testing-library": "^7.16.2",
+    "eslint-plugin-zod": "^5.2.0",
+    "oxlint": "^1.96.0",
+    "vite-plus": "^1.9.0"
+  },
+  "peerDependenciesMeta": {
+    "@e18e/eslint-plugin": {
+      "optional": true
+    },
+    "eslint-plugin-de-morgan": {
+      "optional": true
+    },
+    "eslint-plugin-perfectionist": {
+      "optional": true
+    },
+    "eslint-plugin-react-doctor": {
+      "optional": true
+    },
+    "eslint-plugin-react-refresh": {
+      "optional": true
+    },
+    "eslint-plugin-react-you-might-not-need-an-effect": {
+      "optional": true
+    },
+    "eslint-plugin-regexp": {
+      "optional": true
+    },
+    "eslint-plugin-security": {
+      "optional": true
+    },
+    "eslint-plugin-sonarjs": {
+      "optional": true
+    },
+    "eslint-plugin-testing-library": {
+      "optional": true
+    },
+    "eslint-plugin-zod": {
+      "optional": true
+    },
+    "oxlint": {
+      "optional": true
+    },
+    "vite-plus": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@e18e/eslint-plugin": "0.8.1",
+    "@josegalre/code-standards-rules": "workspace:*",
+    "@josegalre/code-standards-utils": "workspace:*",
+    "@types/node": "catalog:",
+    "@typescript-eslint/utils": "8.74.0",
+    "@vitest/coverage-v8": "5.1.2",
+    "eslint": "catalog:",
+    "eslint-plugin-de-morgan": "2.3.0",
+    "eslint-plugin-perfectionist": "5.14.0",
+    "eslint-plugin-react-doctor": "0.9.23",
+    "eslint-plugin-react-refresh": "0.5.8",
+    "eslint-plugin-react-you-might-not-need-an-effect": "1.4.0",
+    "eslint-plugin-regexp": "3.3.3",
+    "eslint-plugin-security": "4.2.1",
+    "eslint-plugin-sonarjs": "4.2.3",
+    "eslint-plugin-testing-library": "7.16.3",
+    "eslint-plugin-zod": "5.4.0",
+    "typescript": "catalog:",
+    "oxlint": "1.96.0",
+    "vite-plus": "catalog:"
+  }
+}

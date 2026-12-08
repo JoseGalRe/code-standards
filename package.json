@@ -27,6 +27,7 @@
     "typecheck": "vp run -r typecheck"
   },
   "devDependencies": {
+    "@types/node": "catalog:",
     "eslint": "catalog:",
     "typescript": "catalog:",
     "vite-plus": "catalog:"

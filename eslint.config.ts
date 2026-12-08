@@ -22,4 +22,11 @@ export default eslintConfig(
   config.testing(),
   config.custom(),
   config.overrides(),
+  {
+    files: ['**/*-test.{ts,tsx}', '**/setup.ts'],
+    rules: {
+      'security/detect-non-literal-fs-filename': ['off'],
+      'security/detect-non-literal-regexp': ['off'],
+    },
+  },
 );

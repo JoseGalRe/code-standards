@@ -1,0 +1,33 @@
+{
+  "name": "@josegalre/code-standards-rules",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Internal shared custom lint rules for code-standards packages",
+  "license": "MIT",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "engines": {
+    "pnpm": ">=12.14.0",
+    "node": ">=24.21.0"
+  },
+  "scripts": {
+    "eslint": "eslint --cache --cache-location ./node_modules/.cache/eslint.json --flag unstable_native_nodejs_ts_config --concurrency auto",
+    "eslint:check": "eslint ./src --ext .ts,.tsx,.json --cache --cache-location ./node_modules/.cache/eslint.json --flag unstable_native_nodejs_ts_config --concurrency auto",
+    "eslint:fix": "eslint ./src --ext .ts,.tsx,.json --cache --cache-location ./node_modules/.cache/eslint.json --flag unstable_native_nodejs_ts_config --concurrency auto --fix",
+    "test": "vp test",
+    "test:coverage": "vp test run --coverage",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@typescript-eslint/parser": "8.74.0",
+    "@typescript-eslint/utils": "8.74.0",
+    "@vitest/coverage-v8": "5.1.2",
+    "eslint": "catalog:",
+    "typescript": "catalog:",
+    "vite-plus": "catalog:"
+  }
+}
