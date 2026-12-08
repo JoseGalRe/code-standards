@@ -10,14 +10,14 @@ needs, install their peers, and keep project-specific decisions in your own conf
 
 ## Packages
 
-| Package                                                                  | Release tag         | Purpose                                                                                                 |
-| ------------------------------------------------------------------------ | ------------------- | ------------------------------------------------------------------------------------------------------- |
-| [`@josegalre/code-standards-eslint`](./packages/eslint-config/README.md) | `eslint-v<version>` | ESLint flat-config layers and local rules, distributed as ESM with TypeScript declarations.             |
-| [`@josegalre/code-standards-oxlint`](./packages/oxlint-config/README.md) | `oxlint-v<version>` | Oxlint layers (native Rust rules plus ESLint JS plugins) and the same local rules, for Vite+ or Oxlint. |
-| `@josegalre/code-standards-rules` (private)                              | —                   | The [custom rules](./packages/rules/src/README.md), bundled into both published packages.               |
-| `@josegalre/code-standards-utils` (private)                              | —                   | Shared rule groups, React/Sonar presets, and helpers, bundled into both published packages.             |
+| Package                                                                  | Purpose                                                                                                 |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| [`@josegalre/code-standards-eslint`](./packages/eslint-config/README.md) | ESLint flat-config layers and local rules, distributed as ESM with TypeScript declarations.             |
+| [`@josegalre/code-standards-oxlint`](./packages/oxlint-config/README.md) | Oxlint layers (native Rust rules plus ESLint JS plugins) and the same local rules, for Vite+ or Oxlint. |
+| `@josegalre/code-standards-rules` (private)                              | The [custom rules](./packages/rules/src/README.md), bundled into both published packages.               |
+| `@josegalre/code-standards-utils` (private)                              | Shared rule groups, React/Sonar presets, and helpers, bundled into both published packages.             |
 
-Each published package is versioned, checked, built, and released on its own. The repository root and the two internal
+The two published packages share one version and are released together. The repository root and the two internal
 packages are private workspaces, not installable packages.
 
 ## Quick start
@@ -274,19 +274,17 @@ See Build and package for [ESLint](./packages/eslint-config/README.md#build-and-
 [Oxlint](./packages/oxlint-config/README.md#build-and-package) for the distinction between building the library and
 creating a package-manager tarball.
 
-Each package is released independently by pushing its own tag, which triggers the
-[publish workflow](./.github/workflows/publish.yml):
+Both packages are released together, with the same version, by pushing one `v<version>` tag, which triggers the
+[publish workflow](./.github/workflows/publish.yml). The `version` of
+[`packages/eslint-config`](./packages/eslint-config/package.json) and
+[`packages/oxlint-config`](./packages/oxlint-config/package.json) must both match the tag.
 
-| Tag                 | Package                                                           |
-| ------------------- | ----------------------------------------------------------------- |
-| `eslint-v<version>` | [`packages/eslint-config`](./packages/eslint-config/package.json) |
-| `oxlint-v<version>` | [`packages/oxlint-config`](./packages/oxlint-config/package.json) |
+The workflow type-checks, lints, tests, and builds the whole workspace, publishes each package to npm with trusted
+publishing (OIDC) and provenance unless its version is already there, and creates one GitHub release whose notes hold
+each package's matching `CHANGELOG.md` section.
 
-Releases up to 0.1.5 of the ESLint package used plain `v<version>` tags, which no longer trigger the workflow.
-
-The version in the tag must match that package's `version`. The workflow type-checks, lints, tests, and builds only that
-package and the internal packages it bundles, publishes it to npm with trusted publishing (OIDC) and provenance unless
-the version is already there, and creates the GitHub release from the matching section of the package's `CHANGELOG.md`.
+Up to 0.1.5 the ESLint package used plain `v<version>` tags; from 0.1.6 to 0.2.0 each package had its own tag
+(`eslint-v<version>` or `oxlint-v<version>`). Those tags no longer trigger the workflow.
 
 A package that is not on npm yet needs a one-time manual publish before its trusted publisher can be configured on
 npmjs.com; allow `npm publish` in that configuration, since the workflow publishes directly.

@@ -1,7 +1,7 @@
-# Publishes the matching workspace package to npm when a release tag (`eslint-v*` or `oxlint-v*`) is pushed
-# to GitHub, with npm trusted publishing (OIDC token + provenance). Then it creates or updates the GitHub release of
-# the tag with the matching section from that package's CHANGELOG.md as release notes. A version already on npm is
-# skipped, not failed.
+# Publishes both workspace packages to npm when a release tag (`v<version>`) is pushed to GitHub, with npm trusted
+# publishing (OIDC token + provenance). Both packages must have the tag's version. Then it creates or updates the GitHub
+# release of the tag with each package's matching CHANGELOG.md section as release notes. A package version already on
+# npm is skipped, not failed, so a run that failed halfway can be re-run.
 concurrency:
   cancel-in-progress: false
   group: publish-${{ github.ref_name }}
@@ -9,8 +9,6 @@ concurrency:
 jobs:
   publish:
     name: Publish to npm
-    outputs:
-      package_dir: ${{ steps.target.outputs.package_dir }}
     permissions:
       contents: read
       id-token: write
@@ -29,54 +27,37 @@ jobs:
           version: 12.26.0
 
       - id: target
-        name: Resolve package from tag
+        name: Check package versions against the tag
         run: node scripts/release-target.ts "$GITHUB_REF_NAME" >> "$GITHUB_OUTPUT"
 
-      - id: published
-        name: Check whether npm already has this version
-        run: |
-          spec="${{ steps.target.outputs.package_name }}@${{ steps.target.outputs.package_version }}"
-          if found="$(npm view --userconfig=/dev/null "$spec" version 2>"$RUNNER_TEMP/npm-view.err")" && [ -n "$found" ]; then
-            echo "$spec is already on npm: nothing to publish"
-            echo "exists=true" >> "$GITHUB_OUTPUT"
-          elif [ -z "$found" ] && ! [ -s "$RUNNER_TEMP/npm-view.err" ] || grep -q "E404" "$RUNNER_TEMP/npm-view.err"; then
-            echo "exists=false" >> "$GITHUB_OUTPUT"
-          else
-            cat "$RUNNER_TEMP/npm-view.err" >&2
-            exit 1
-          fi
+      # Both packages are released, so the whole workspace is checked, including the release scripts.
+      - name: Typecheck
+        run: pnpm typecheck
 
-      # Only the released package and the internal workspace packages it bundles (`<name>...`) are checked and built.
-      - env:
-          PACKAGE_NAME: ${{ steps.target.outputs.package_name }}
-        name: Typecheck
-        run: pnpm exec vp run --fail-if-no-match -F "$PACKAGE_NAME..." typecheck
+      - name: Lint
+        run: pnpm eslint:check
+
+      - name: Test
+        run: pnpm test
+
+      - name: Build
+        run: pnpm build
 
       - env:
-          PACKAGE_NAME: ${{ steps.target.outputs.package_name }}
-        name: Lint
-        run: pnpm exec vp run --fail-if-no-match -F "$PACKAGE_NAME..." eslint:check
-
-      - env:
-          PACKAGE_NAME: ${{ steps.target.outputs.package_name }}
-        name: Test
-        run: pnpm exec vp run --fail-if-no-match -F "$PACKAGE_NAME..." test
-
-      - name: Test release scripts
-        run: pnpm exec vp test
-
-      - env:
-          PACKAGE_NAME: ${{ steps.target.outputs.package_name }}
-        name: Build
-        run: pnpm exec vp run --fail-if-no-match -F "$PACKAGE_NAME..." build
-
-      - if: steps.published.outputs.exists == 'false'
+          PACKAGE_DIRS: ${{ steps.target.outputs.package_dirs }}
         name: Publish to npm
         run: |
-          pnpm publish \
-            --access public \
-            --no-git-checks
-        working-directory: ${{ steps.target.outputs.package_dir }}
+          for dir in $PACKAGE_DIRS; do
+            spec="$(node -p "const p = require('./$dir/package.json'); p.name + '@' + p.version")"
+            if found="$(npm view --userconfig=/dev/null "$spec" version 2>"$RUNNER_TEMP/npm-view.err")" && [ -n "$found" ]; then
+              echo "$spec is already on npm: skipped"
+            elif [ -z "$found" ] && ! [ -s "$RUNNER_TEMP/npm-view.err" ] || grep -q "E404" "$RUNNER_TEMP/npm-view.err"; then
+              (cd "$dir" && pnpm publish --access public --no-git-checks)
+            else
+              cat "$RUNNER_TEMP/npm-view.err" >&2
+              exit 1
+            fi
+          done
     timeout-minutes: 20
 
   release:
@@ -99,11 +80,10 @@ jobs:
 
       - env:
           GH_TOKEN: ${{ github.token }}
-          PACKAGE_DIR: ${{ needs.publish.outputs.package_dir }}
           TAG: ${{ github.ref_name }}
         name: Create or update the GitHub release
         run: |
-          node scripts/release-notes.ts notes.md "$PACKAGE_DIR"
+          node scripts/release-notes.ts notes.md
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release edit "$TAG" --title "$TAG" --notes-file notes.md
           else
@@ -116,8 +96,7 @@ name: Publish
 on:
   push:
     tags:
-      - eslint-v*
-      - oxlint-v*
+      - v*
 
 # Each job asks for what it needs.
 permissions: {}

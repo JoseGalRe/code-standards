@@ -1,6 +1,11 @@
-export type ReleaseTarget = {
-  readonly packageDir: string;
-  readonly version: string;
+/**
+ * Workspace packages that every release publishes, together and with the same version, in publish order.
+ */
+export const RELEASE_PACKAGE_DIRS = ['packages/eslint-config', 'packages/oxlint-config'] as const;
+
+export type PackageNotes = {
+  readonly name: string;
+  readonly notes: string;
 };
 
 /**
@@ -28,30 +33,41 @@ export function changelogSection(changelog: string, version: string): null | str
 }
 
 /**
- * Maps a Git release tag to the workspace package directory and expected semver version.
+ * A string field of a parsed package.json.
  *
- * Supported tag formats:
- * - `oxlint-v<version>` -> `packages/oxlint-config`
- * - `eslint-v<version>` -> `packages/eslint-config`
+ * @param manifest The parsed package.json.
+ * @param field The field name, such as `name` or `version`.
+ *
+ * @returns The field, or `undefined` when the manifest is not an object or the field is not a string.
+ */
+export function manifestField(manifest: unknown, field: string): string | undefined {
+  if (manifest === null || typeof manifest !== 'object') {
+    return undefined;
+  }
+
+  const value: unknown = Object.getOwnPropertyDescriptor(manifest, field)?.value;
+
+  return typeof value === 'string' ? value : undefined;
+}
+
+/**
+ * The GitHub release notes of a release: each package's CHANGELOG.md section under a `## <package name>` heading.
+ *
+ * @param packages The name and CHANGELOG.md section of every released package, in order.
+ *
+ * @returns The release notes in Markdown.
+ */
+export function releaseNotes(packages: readonly PackageNotes[]): string {
+  return packages.map(({ name, notes }) => `## ${name}\n\n${notes}`).join('\n\n');
+}
+
+/**
+ * The version a release tag publishes: `v<version>` -> `<version>`.
  *
  * @param tag Git tag name (`GITHUB_REF_NAME`).
  *
- * @returns The target package directory and version, or `null` when the tag format is unsupported.
+ * @returns The version, or `null` when the tag is not `v` followed by a version.
  */
-export function resolveReleaseTarget(tag: string): null | ReleaseTarget {
-  if (tag.startsWith('oxlint-v') && tag.length > 'oxlint-v'.length) {
-    return {
-      packageDir: 'packages/oxlint-config',
-      version: tag.slice('oxlint-v'.length),
-    };
-  }
-
-  if (tag.startsWith('eslint-v') && tag.length > 'eslint-v'.length) {
-    return {
-      packageDir: 'packages/eslint-config',
-      version: tag.slice('eslint-v'.length),
-    };
-  }
-
-  return null;
+export function releaseVersion(tag: string): null | string {
+  return /^v\d/.test(tag) ? tag.slice(1) : null;
 }

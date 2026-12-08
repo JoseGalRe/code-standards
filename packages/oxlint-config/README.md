@@ -1,6 +1,6 @@
 # @josegalre/code-standards-oxlint
 
-[![release](https://img.shields.io/github/v/release/JoseGalRe/code-standards?filter=oxlint-v*&label=release)](https://github.com/JoseGalRe/code-standards/releases?q=oxlint-v)
+[![release](https://img.shields.io/github/v/release/JoseGalRe/code-standards?filter=v*&label=release)](https://github.com/JoseGalRe/code-standards/releases)
 [![npm](https://img.shields.io/npm/v/@josegalre/code-standards-oxlint?label=npm)](https://www.npmjs.com/package/@josegalre/code-standards-oxlint)
 [![tests](https://img.shields.io/github/actions/workflow/status/JoseGalRe/code-standards/publish.yml?label=tests)](https://github.com/JoseGalRe/code-standards/actions/workflows/publish.yml)
 [![license](https://img.shields.io/npm/l/@josegalre/code-standards-oxlint)](https://github.com/JoseGalRe/code-standards#license)
@@ -206,6 +206,5 @@ The build emits only `.js` and `.d.ts` under `dist`, preserving the source struc
 `@josegalre/code-standards-rules` and `@josegalre/code-standards-utils` workspace packages are, so consumers never
 install them. The `prepack` hook rebuilds the library before creating a tarball.
 
-Pushing an `oxlint-v<version>` tag publishes this package through the
-[publish workflow](https://github.com/JoseGalRe/code-standards/blob/main/.github/workflows/publish.yml), which checks and
-builds only this package and the internal packages it bundles.
+Pushing a `v<version>` tag publishes this package together with `@josegalre/code-standards-eslint`, both with that
+version, through the [publish workflow](https://github.com/JoseGalRe/code-standards/blob/main/.github/workflows/publish.yml).

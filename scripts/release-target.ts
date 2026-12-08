@@ -2,10 +2,10 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { resolveReleaseTarget } from './release-lib.ts';
+import { manifestField, RELEASE_PACKAGE_DIRS, releaseVersion } from './release-lib.ts';
 
 /**
- * Resolves the workspace package a release tag publishes and checks that the tag matches its package.json version.
+ * Checks that a release tag (`v<version>`) matches the version of every released package.
  * `.github/workflows/publish.yml` runs it and appends its `key=value` lines to `$GITHUB_OUTPUT`:
  * `node scripts/release-target.ts "$GITHUB_REF_NAME" >> "$GITHUB_OUTPUT"`.
  */
@@ -16,20 +16,15 @@ function fail(message: string): never {
 }
 
 const tag = process.argv[2] ?? fail('name the release tag.');
-const target = resolveReleaseTarget(tag) ?? fail(`unsupported release tag ${tag}.`);
-const manifest: unknown = JSON.parse(await readFile(path.join(ROOT, target.packageDir, 'package.json'), 'utf8'));
+const version = releaseVersion(tag) ?? fail(`unsupported release tag ${tag}; use v<version>.`);
 
-const name = manifest !== null && typeof manifest === 'object' && 'name' in manifest && typeof manifest.name === 'string'
-  ? manifest.name
-  : fail(`${target.packageDir}/package.json has no name.`);
+for (const packageDir of RELEASE_PACKAGE_DIRS) {
+  const manifest: unknown = JSON.parse(await readFile(path.join(ROOT, packageDir, 'package.json'), 'utf8'));
+  const packageVersion = manifestField(manifest, 'version') ?? fail(`${packageDir}/package.json has no version.`);
 
-const version = manifest !== null && typeof manifest === 'object' && 'version' in manifest
-  && typeof manifest.version === 'string'
-  ? manifest.version
-  : fail(`${target.packageDir}/package.json has no version.`);
-
-if (version !== target.version) {
-  fail(`tag ${tag} does not match ${name}@${version}.`);
+  if (packageVersion !== version) {
+    fail(`tag ${tag} does not match ${packageDir}/package.json version ${packageVersion}.`);
+  }
 }
 
-process.stdout.write(`package_dir=${target.packageDir}\npackage_name=${name}\npackage_version=${version}\n`);
+process.stdout.write(`package_dirs=${RELEASE_PACKAGE_DIRS.join(' ')}\nversion=${version}\n`);

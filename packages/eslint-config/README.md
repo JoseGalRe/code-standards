@@ -1,6 +1,6 @@
 # @josegalre/code-standards-eslint
 
-[![release](https://img.shields.io/github/v/release/JoseGalRe/code-standards?filter=eslint-v*&label=release)](https://github.com/JoseGalRe/code-standards/releases?q=eslint-v)
+[![release](https://img.shields.io/github/v/release/JoseGalRe/code-standards?filter=v*&label=release)](https://github.com/JoseGalRe/code-standards/releases)
 [![npm](https://img.shields.io/npm/v/@josegalre/code-standards-eslint?label=npm)](https://www.npmjs.com/package/@josegalre/code-standards-eslint)
 [![tests](https://img.shields.io/github/actions/workflow/status/JoseGalRe/code-standards/publish.yml?label=tests)](https://github.com/JoseGalRe/code-standards/actions/workflows/publish.yml)
 [![license](https://img.shields.io/npm/l/@josegalre/code-standards-eslint)](https://github.com/JoseGalRe/code-standards#license)
@@ -192,9 +192,9 @@ published: source files, tests, development tooling, and plugins are not bundled
 is bundled into `dist`, so consumers never install them.
 The build emits only `.js` and `.d.ts`, preserving the source directory structure (for example,
 `dist/configs/promise.js`). Output names are stable, without hashed chunks, source maps, or debug annotations.
-No publishing command runs automatically: pushing an `eslint-v<version>` tag publishes this
-package through the [publish workflow](https://github.com/JoseGalRe/code-standards/blob/main/.github/workflows/publish.yml),
-which checks and builds only this package and the internal packages it bundles.
+No publishing command runs automatically: pushing a `v<version>` tag publishes this package together with
+`@josegalre/code-standards-oxlint`, both with that version, through the
+[publish workflow](https://github.com/JoseGalRe/code-standards/blob/main/.github/workflows/publish.yml).
 
 ## Toolchain references
 
