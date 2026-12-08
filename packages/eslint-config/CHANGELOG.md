@@ -1,5 +1,15 @@
 # @josegalre/code-standards-eslint
 
+## 0.1.6
+
+### Patch Changes
+
+- Moved the custom rules to the private `@josegalre/code-standards-rules` workspace package and the rule groups, React and SonarJS presets, and helpers to `@josegalre/code-standards-utils`; both are bundled into `dist`, so consumers install nothing new. The resolved ESLint config is unchanged.
+- The type-only `./types` export no longer declares a missing `./dist/types.js` runtime entry; import it with `import type`.
+- Restored the documentation of every `ReactConfigInclude` flag, including its default.
+- Releases now use `eslint-v<version>` tags (plain `v<version>` tags no longer publish), and the publish workflow checks and builds only this package and the internal packages it bundles.
+- README: release, npm, tests, and license badges, and install and run examples with pnpm and Vite+.
+
 ## 0.1.5
 
 ### Patch Changes
