@@ -1,5 +1,12 @@
 # @josegalre/code-standards-oxlint
 
+## 0.2.2
+
+### Patch Changes
+
+- New `/antfu` layer, also exported from the package root: loads `eslint-plugin-antfu` as a JS plugin with the ESLint package's `consistent-chaining` and `consistent-list-newline` rules. The plugin is a new optional peer. `RuleOptions` now types the `antfu/*` rules.
+- README: how to combine `/stylistic` and `/antfu` with `vp fmt` limited to JSON and YAML through `fmt.ignorePatterns` (or `.oxfmtrc.json` with standalone Oxlint), and a VS Code setup for the Oxc extension that formats JSON and YAML with oxfmt and applies lint fixes on save.
+
 ## 0.2.1
 
 ### Patch Changes

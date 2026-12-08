@@ -1,5 +1,11 @@
 # @josegalre/code-standards-eslint
 
+## 0.2.2
+
+### Patch Changes
+
+- No changes to the package itself; released with the same version as `@josegalre/code-standards-oxlint`.
+
 ## 0.2.1
 
 ### Minor Changes
