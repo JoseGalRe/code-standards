@@ -1,5 +1,11 @@
 # @josegalre/code-standards-oxlint
 
+## 0.1.2
+
+### Patch Changes
+
+- Peer dependency ranges now start at the versions the package is tested with (for example `eslint-plugin-react-you-might-not-need-an-effect` `^1.4.0`, `eslint-plugin-zod` `^5.4.0`, `eslint-plugin-react-doctor` `^0.9.23`), so older plugin versions now report a peer warning.
+
 ## 0.1.1
 
 ### Patch Changes
